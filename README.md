@@ -12,7 +12,7 @@ working reference (command cheatsheet, REPL debugging, architecture map, and
 the refactor roadmap); `notes/` holds dated work logs.
 
 
-## Production Usage 2024-2025
+## Production Usage
 
 The pipeline should run on a schedule and by ~9:45AM PST time, you should find the new reports on https://delphi-forecasting-reports.netlify.app/.
 If not, see the instructions below for manual running.

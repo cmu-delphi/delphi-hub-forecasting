@@ -1,6 +1,6 @@
 # Delphi Forecast Reports
 
-[GitHub Repo](https://github.com/cmu-delphi/explorationt-tooling/)
+[GitHub Repo](https://github.com/cmu-delphi/exploration-tooling/)
 
 ## Overview
 
