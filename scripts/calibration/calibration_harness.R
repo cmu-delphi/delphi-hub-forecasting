@@ -80,13 +80,9 @@ CH_SPEC <- list(
 # and the grid row's output-level `excluded_geos`.
 CH_STORE_SUBSTITUTIONS <- here::here("pipelines/covid_data_substitutions.csv")
 CH_EXCLUDED_GEOS <- c("mo", "wy")
-# Holiday/outage weeks where the evaluation replay ran after the nominal date,
-# from the schedule in pipelines/<disease>_hosp_prod.R.
-CH_SCHEDULE_DELAYS <- c(
-  "2024-12-25" = "2024-12-26",
-  "2025-01-01" = "2025-01-02",
-  "2025-12-24" = "2025-12-29"
-)
+# Holiday/outage weeks where the replay ran after the nominal date, as
+# c(forecast_date = generation_date), from DELAYED_PROD_RUNS.
+CH_SCHEDULE_DELAYS <- with(DELAYED_PROD_RUNS, setNames(as.character(generation_date), as.character(forecast_date)))
 
 # Alternative targets for ch_use(). Each entry overrides the CH_* globals above
 # (names are the globals without the prefix); spec values are copied from the
@@ -104,7 +100,7 @@ CH_CONFIGS <- list(
     DROP_GEOS = character(0),
     EXCLUDED_GEOS = NULL,
     STORE_SUBSTITUTIONS = NULL,
-    SCHEDULE_DELAYS = c("2024-11-20" = "2024-11-21", CH_SCHEDULE_DELAYS),
+    SCHEDULE_DELAYS = CH_SCHEDULE_DELAYS,
     SPEC = list(
       forecaster = "scaled_pop_seasonal",
       params = list(

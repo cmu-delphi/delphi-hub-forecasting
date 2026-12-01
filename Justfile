@@ -200,6 +200,11 @@ sync-reports:
     aws s3 sync rendered_reports/ {{bucket}}/reports/
     aws s3 sync {{bucket}}/reports/ rendered_reports/
 
+# Refresh pipelines/hub_submission_dates.json from the hubs' commit logs (needs an authenticated gh). Audit it against DELAYED_PROD_RUNS in R/forecast_schedule.R.
+[group('utils')]
+update-hub-dates:
+    uv run scripts/hub_submission_dates.py
+
 # Sync with S3, rebuild rendered_reports/index.html, and upload it to S3.
 [group('utils')]
 update-reports-index: sync-reports

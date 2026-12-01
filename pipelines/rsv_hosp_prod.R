@@ -46,14 +46,10 @@ if (!g_evaluation_mode) {
   gen_dates <- g_reference_date
   fc_dates <- prod_forecast_date(gen_dates)
 } else {
-  # NHSN RSV versions start 2024-12-11, so the replay starts there.
-  gen_dates <- c(
-    as.Date(c("2024-12-11", "2024-12-18", "2024-12-26", "2025-01-02")),
-    seq.Date(as.Date("2025-01-08"), as.Date("2025-12-17"), by = 7L),
-    as.Date(c("2025-12-29")),
-    seq.Date(as.Date("2025-12-31"), g_reference_date, by = 7L)
-  )
+  # NHSN RSV versions start 2024-12-11, so the replay starts there. Every
+  # Wednesday since; delays come from DELAYED_PROD_RUNS.
   fc_dates <- seq.Date(as.Date("2024-12-11"), g_reference_date, by = 7L)
+  gen_dates <- generation_date_for(fc_dates)
 }
 g_forecast_schedule <- tibble(
   forecast_date_int = fc_dates,

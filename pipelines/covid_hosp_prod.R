@@ -54,16 +54,9 @@ if (!g_evaluation_mode) {
   gen_dates <- g_reference_date
   fc_dates <- prod_forecast_date(gen_dates)
 } else {
-  # Pin FORECAST_REFERENCE_DATE for a reproducible replay window; must be
-  # >= 2025-12-31 so the trailing seq.Date() stays non-empty.
-  gen_dates <- c(
-    as.Date(c("2024-11-20", "2024-11-27", "2024-12-04", "2024-12-11", "2024-12-18", "2024-12-26", "2025-01-02")),
-    seq.Date(as.Date("2025-01-08"), as.Date("2025-12-17"), by = 7L),
-    as.Date(c("2025-12-29")),
-    seq.Date(as.Date("2025-12-31"), g_reference_date, by = 7L)
-  )
-  # Every Wednesday since mid-Nov 2024
+  # Every Wednesday since the first round; delays come from DELAYED_PROD_RUNS.
   fc_dates <- seq.Date(as.Date("2024-11-20"), g_reference_date, by = 7L)
+  gen_dates <- generation_date_for(fc_dates)
 }
 g_forecast_schedule <- tibble(
   forecast_date_int = fc_dates,
