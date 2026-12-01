@@ -1,0 +1,1793 @@
+{
+ "fetched": "2026-12-01",
+ "hubs": {
+  "covid": [
+   {
+    "file": "2024-11-23-CMU-TimeSeries.csv",
+    "reference_date": "2024-11-23",
+    "nominal_forecast_date": "2024-11-20",
+    "submitted_at": "2024-11-20T20:40-05:00",
+    "submitted_date": "2024-11-20",
+    "last_commit_date": "2024-11-20",
+    "n_commits": 1
+   },
+   {
+    "file": "2024-11-30-CMU-TimeSeries.csv",
+    "reference_date": "2024-11-30",
+    "nominal_forecast_date": "2024-11-27",
+    "submitted_at": "2024-11-27T18:47-05:00",
+    "submitted_date": "2024-11-27",
+    "last_commit_date": "2024-11-27",
+    "n_commits": 1
+   },
+   {
+    "file": "2024-12-07-CMU-TimeSeries.csv",
+    "reference_date": "2024-12-07",
+    "nominal_forecast_date": "2024-12-04",
+    "submitted_at": "2024-12-04T16:49-05:00",
+    "submitted_date": "2024-12-04",
+    "last_commit_date": "2024-12-04",
+    "n_commits": 1
+   },
+   {
+    "file": "2024-12-14-CMU-TimeSeries.csv",
+    "reference_date": "2024-12-14",
+    "nominal_forecast_date": "2024-12-11",
+    "submitted_at": "2024-12-11T19:10-05:00",
+    "submitted_date": "2024-12-11",
+    "last_commit_date": "2024-12-11",
+    "n_commits": 1
+   },
+   {
+    "file": "2024-12-21-CMU-TimeSeries.csv",
+    "reference_date": "2024-12-21",
+    "nominal_forecast_date": "2024-12-18",
+    "submitted_at": "2024-12-18T13:34-05:00",
+    "submitted_date": "2024-12-18",
+    "last_commit_date": "2024-12-18",
+    "n_commits": 1
+   },
+   {
+    "file": "2024-12-28-CMU-TimeSeries.csv",
+    "reference_date": "2024-12-28",
+    "nominal_forecast_date": "2024-12-25",
+    "submitted_at": "2024-12-26T15:39-05:00",
+    "submitted_date": "2024-12-26",
+    "last_commit_date": "2024-12-26",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-01-04-CMU-TimeSeries.csv",
+    "reference_date": "2025-01-04",
+    "nominal_forecast_date": "2025-01-01",
+    "submitted_at": "2025-01-02T19:27-05:00",
+    "submitted_date": "2025-01-02",
+    "last_commit_date": "2025-01-02",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-01-11-CMU-TimeSeries.csv",
+    "reference_date": "2025-01-11",
+    "nominal_forecast_date": "2025-01-08",
+    "submitted_at": "2025-01-08T20:20-05:00",
+    "submitted_date": "2025-01-08",
+    "last_commit_date": "2025-01-08",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-01-18-CMU-TimeSeries.csv",
+    "reference_date": "2025-01-18",
+    "nominal_forecast_date": "2025-01-15",
+    "submitted_at": "2025-01-15T20:42-05:00",
+    "submitted_date": "2025-01-15",
+    "last_commit_date": "2025-01-15",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-02-08-CMU-TimeSeries.csv",
+    "reference_date": "2025-02-08",
+    "nominal_forecast_date": "2025-02-05",
+    "submitted_at": "2025-02-05T17:40-05:00",
+    "submitted_date": "2025-02-05",
+    "last_commit_date": "2025-02-05",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-02-15-CMU-TimeSeries.csv",
+    "reference_date": "2025-02-15",
+    "nominal_forecast_date": "2025-02-12",
+    "submitted_at": "2025-02-12T20:41-05:00",
+    "submitted_date": "2025-02-12",
+    "last_commit_date": "2025-02-12",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-02-22-CMU-TimeSeries.csv",
+    "reference_date": "2025-02-22",
+    "nominal_forecast_date": "2025-02-19",
+    "submitted_at": "2025-02-19T20:07-05:00",
+    "submitted_date": "2025-02-19",
+    "last_commit_date": "2025-02-19",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-03-01-CMU-TimeSeries.csv",
+    "reference_date": "2025-03-01",
+    "nominal_forecast_date": "2025-02-26",
+    "submitted_at": "2025-02-26T15:30-05:00",
+    "submitted_date": "2025-02-26",
+    "last_commit_date": "2025-02-26",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-03-08-CMU-TimeSeries.csv",
+    "reference_date": "2025-03-08",
+    "nominal_forecast_date": "2025-03-05",
+    "submitted_at": "2025-03-05T15:10-05:00",
+    "submitted_date": "2025-03-05",
+    "last_commit_date": "2025-03-05",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-03-15-CMU-TimeSeries.csv",
+    "reference_date": "2025-03-15",
+    "nominal_forecast_date": "2025-03-12",
+    "submitted_at": "2025-03-12T13:53-04:00",
+    "submitted_date": "2025-03-12",
+    "last_commit_date": "2025-03-12",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-03-22-CMU-TimeSeries.csv",
+    "reference_date": "2025-03-22",
+    "nominal_forecast_date": "2025-03-19",
+    "submitted_at": "2025-03-19T15:12-04:00",
+    "submitted_date": "2025-03-19",
+    "last_commit_date": "2025-03-19",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-03-29-CMU-TimeSeries.csv",
+    "reference_date": "2025-03-29",
+    "nominal_forecast_date": "2025-03-26",
+    "submitted_at": "2025-03-26T16:26-04:00",
+    "submitted_date": "2025-03-26",
+    "last_commit_date": "2025-03-26",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-04-05-CMU-TimeSeries.csv",
+    "reference_date": "2025-04-05",
+    "nominal_forecast_date": "2025-04-02",
+    "submitted_at": "2025-04-02T18:35-04:00",
+    "submitted_date": "2025-04-02",
+    "last_commit_date": "2025-04-02",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-04-12-CMU-TimeSeries.csv",
+    "reference_date": "2025-04-12",
+    "nominal_forecast_date": "2025-04-09",
+    "submitted_at": "2025-04-09T16:58-04:00",
+    "submitted_date": "2025-04-09",
+    "last_commit_date": "2025-04-09",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-04-19-CMU-TimeSeries.csv",
+    "reference_date": "2025-04-19",
+    "nominal_forecast_date": "2025-04-16",
+    "submitted_at": "2025-04-16T19:13-04:00",
+    "submitted_date": "2025-04-16",
+    "last_commit_date": "2025-04-16",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-04-26-CMU-TimeSeries.csv",
+    "reference_date": "2025-04-26",
+    "nominal_forecast_date": "2025-04-23",
+    "submitted_at": "2025-04-23T14:39-04:00",
+    "submitted_date": "2025-04-23",
+    "last_commit_date": "2025-04-23",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-05-03-CMU-TimeSeries.csv",
+    "reference_date": "2025-05-03",
+    "nominal_forecast_date": "2025-04-30",
+    "submitted_at": "2025-04-30T16:02-04:00",
+    "submitted_date": "2025-04-30",
+    "last_commit_date": "2025-04-30",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-05-10-CMU-TimeSeries.csv",
+    "reference_date": "2025-05-10",
+    "nominal_forecast_date": "2025-05-07",
+    "submitted_at": "2025-05-07T16:13-04:00",
+    "submitted_date": "2025-05-07",
+    "last_commit_date": "2025-05-07",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-05-17-CMU-TimeSeries.csv",
+    "reference_date": "2025-05-17",
+    "nominal_forecast_date": "2025-05-14",
+    "submitted_at": "2025-05-14T14:05-04:00",
+    "submitted_date": "2025-05-14",
+    "last_commit_date": "2025-05-14",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-05-24-CMU-TimeSeries.csv",
+    "reference_date": "2025-05-24",
+    "nominal_forecast_date": "2025-05-21",
+    "submitted_at": "2025-05-21T19:55-04:00",
+    "submitted_date": "2025-05-21",
+    "last_commit_date": "2025-05-21",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-05-31-CMU-TimeSeries.csv",
+    "reference_date": "2025-05-31",
+    "nominal_forecast_date": "2025-05-28",
+    "submitted_at": "2025-05-28T14:14-04:00",
+    "submitted_date": "2025-05-28",
+    "last_commit_date": "2025-05-28",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-06-07-CMU-TimeSeries.csv",
+    "reference_date": "2025-06-07",
+    "nominal_forecast_date": "2025-06-04",
+    "submitted_at": "2025-06-04T15:02-04:00",
+    "submitted_date": "2025-06-04",
+    "last_commit_date": "2025-06-04",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-06-14-CMU-TimeSeries.csv",
+    "reference_date": "2025-06-14",
+    "nominal_forecast_date": "2025-06-11",
+    "submitted_at": "2025-06-11T14:34-04:00",
+    "submitted_date": "2025-06-11",
+    "last_commit_date": "2025-06-11",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-06-21-CMU-TimeSeries.csv",
+    "reference_date": "2025-06-21",
+    "nominal_forecast_date": "2025-06-18",
+    "submitted_at": "2025-06-18T18:03-04:00",
+    "submitted_date": "2025-06-18",
+    "last_commit_date": "2025-06-18",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-06-28-CMU-TimeSeries.csv",
+    "reference_date": "2025-06-28",
+    "nominal_forecast_date": "2025-06-25",
+    "submitted_at": "2025-06-25T18:54-04:00",
+    "submitted_date": "2025-06-25",
+    "last_commit_date": "2025-06-25",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-07-05-CMU-TimeSeries.csv",
+    "reference_date": "2025-07-05",
+    "nominal_forecast_date": "2025-07-02",
+    "submitted_at": "2025-07-02T16:20-04:00",
+    "submitted_date": "2025-07-02",
+    "last_commit_date": "2025-07-02",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-07-12-CMU-TimeSeries.csv",
+    "reference_date": "2025-07-12",
+    "nominal_forecast_date": "2025-07-09",
+    "submitted_at": "2025-07-09T14:44-04:00",
+    "submitted_date": "2025-07-09",
+    "last_commit_date": "2025-07-09",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-07-19-CMU-TimeSeries.csv",
+    "reference_date": "2025-07-19",
+    "nominal_forecast_date": "2025-07-16",
+    "submitted_at": "2025-07-16T14:59-04:00",
+    "submitted_date": "2025-07-16",
+    "last_commit_date": "2025-07-16",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-07-26-CMU-TimeSeries.csv",
+    "reference_date": "2025-07-26",
+    "nominal_forecast_date": "2025-07-23",
+    "submitted_at": "2025-07-24T10:00-04:00",
+    "submitted_date": "2025-07-24",
+    "last_commit_date": "2025-07-24",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-08-02-CMU-TimeSeries.csv",
+    "reference_date": "2025-08-02",
+    "nominal_forecast_date": "2025-07-30",
+    "submitted_at": "2025-07-30T18:23-04:00",
+    "submitted_date": "2025-07-30",
+    "last_commit_date": "2025-07-30",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-08-09-CMU-TimeSeries.csv",
+    "reference_date": "2025-08-09",
+    "nominal_forecast_date": "2025-08-06",
+    "submitted_at": "2025-08-06T19:31-04:00",
+    "submitted_date": "2025-08-06",
+    "last_commit_date": "2025-08-06",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-08-16-CMU-TimeSeries.csv",
+    "reference_date": "2025-08-16",
+    "nominal_forecast_date": "2025-08-13",
+    "submitted_at": "2025-08-13T18:58-04:00",
+    "submitted_date": "2025-08-13",
+    "last_commit_date": "2025-08-13",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-08-23-CMU-TimeSeries.csv",
+    "reference_date": "2025-08-23",
+    "nominal_forecast_date": "2025-08-20",
+    "submitted_at": "2025-08-20T16:54-04:00",
+    "submitted_date": "2025-08-20",
+    "last_commit_date": "2025-08-20",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-08-30-CMU-TimeSeries.csv",
+    "reference_date": "2025-08-30",
+    "nominal_forecast_date": "2025-08-27",
+    "submitted_at": "2025-08-27T19:48-04:00",
+    "submitted_date": "2025-08-27",
+    "last_commit_date": "2025-09-02",
+    "n_commits": 2
+   },
+   {
+    "file": "2025-09-06-CMU-TimeSeries.csv",
+    "reference_date": "2025-09-06",
+    "nominal_forecast_date": "2025-09-03",
+    "submitted_at": "2025-09-03T19:47-04:00",
+    "submitted_date": "2025-09-03",
+    "last_commit_date": "2025-09-03",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-09-13-CMU-TimeSeries.csv",
+    "reference_date": "2025-09-13",
+    "nominal_forecast_date": "2025-09-10",
+    "submitted_at": "2025-09-10T17:12-04:00",
+    "submitted_date": "2025-09-10",
+    "last_commit_date": "2025-09-15",
+    "n_commits": 2
+   },
+   {
+    "file": "2025-09-20-CMU-TimeSeries.csv",
+    "reference_date": "2025-09-20",
+    "nominal_forecast_date": "2025-09-17",
+    "submitted_at": "2025-09-17T19:03-04:00",
+    "submitted_date": "2025-09-17",
+    "last_commit_date": "2025-09-17",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-09-27-CMU-TimeSeries.csv",
+    "reference_date": "2025-09-27",
+    "nominal_forecast_date": "2025-09-24",
+    "submitted_at": "2025-09-24T17:18-04:00",
+    "submitted_date": "2025-09-24",
+    "last_commit_date": "2025-09-24",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-10-04-CMU-TimeSeries.csv",
+    "reference_date": "2025-10-04",
+    "nominal_forecast_date": "2025-10-01",
+    "submitted_at": "2025-11-14T17:10-05:00",
+    "submitted_date": "2025-11-14",
+    "last_commit_date": "2025-11-14",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-10-11-CMU-TimeSeries.csv",
+    "reference_date": "2025-10-11",
+    "nominal_forecast_date": "2025-10-08",
+    "submitted_at": "2025-11-14T17:10-05:00",
+    "submitted_date": "2025-11-14",
+    "last_commit_date": "2025-11-14",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-10-18-CMU-TimeSeries.csv",
+    "reference_date": "2025-10-18",
+    "nominal_forecast_date": "2025-10-15",
+    "submitted_at": "2025-11-14T17:10-05:00",
+    "submitted_date": "2025-11-14",
+    "last_commit_date": "2025-11-14",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-11-22-CMU-TimeSeries.csv",
+    "reference_date": "2025-11-22",
+    "nominal_forecast_date": "2025-11-19",
+    "submitted_at": "2025-11-19T18:36-05:00",
+    "submitted_date": "2025-11-19",
+    "last_commit_date": "2025-11-19",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-11-29-CMU-TimeSeries.csv",
+    "reference_date": "2025-11-29",
+    "nominal_forecast_date": "2025-11-26",
+    "submitted_at": "2025-11-26T15:32-05:00",
+    "submitted_date": "2025-11-26",
+    "last_commit_date": "2025-11-26",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-12-06-CMU-TimeSeries.csv",
+    "reference_date": "2025-12-06",
+    "nominal_forecast_date": "2025-12-03",
+    "submitted_at": "2025-12-03T17:25-05:00",
+    "submitted_date": "2025-12-03",
+    "last_commit_date": "2025-12-03",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-12-13-CMU-TimeSeries.csv",
+    "reference_date": "2025-12-13",
+    "nominal_forecast_date": "2025-12-10",
+    "submitted_at": "2025-12-10T14:53-05:00",
+    "submitted_date": "2025-12-10",
+    "last_commit_date": "2025-12-10",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-12-20-CMU-TimeSeries.csv",
+    "reference_date": "2025-12-20",
+    "nominal_forecast_date": "2025-12-17",
+    "submitted_at": "2025-12-17T14:56-05:00",
+    "submitted_date": "2025-12-17",
+    "last_commit_date": "2025-12-17",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-12-27-CMU-TimeSeries.csv",
+    "reference_date": "2025-12-27",
+    "nominal_forecast_date": "2025-12-24",
+    "submitted_at": "2025-12-29T14:42-05:00",
+    "submitted_date": "2025-12-29",
+    "last_commit_date": "2025-12-29",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-01-03-CMU-TimeSeries.csv",
+    "reference_date": "2026-01-03",
+    "nominal_forecast_date": "2025-12-31",
+    "submitted_at": "2025-12-31T13:59-05:00",
+    "submitted_date": "2025-12-31",
+    "last_commit_date": "2025-12-31",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-01-10-CMU-TimeSeries.csv",
+    "reference_date": "2026-01-10",
+    "nominal_forecast_date": "2026-01-07",
+    "submitted_at": "2026-01-07T14:29-05:00",
+    "submitted_date": "2026-01-07",
+    "last_commit_date": "2026-01-07",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-01-17-CMU-TimeSeries.csv",
+    "reference_date": "2026-01-17",
+    "nominal_forecast_date": "2026-01-14",
+    "submitted_at": "2026-01-14T18:16-05:00",
+    "submitted_date": "2026-01-14",
+    "last_commit_date": "2026-01-14",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-01-24-CMU-TimeSeries.csv",
+    "reference_date": "2026-01-24",
+    "nominal_forecast_date": "2026-01-21",
+    "submitted_at": "2026-01-21T15:35-05:00",
+    "submitted_date": "2026-01-21",
+    "last_commit_date": "2026-01-21",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-01-31-CMU-TimeSeries.csv",
+    "reference_date": "2026-01-31",
+    "nominal_forecast_date": "2026-01-28",
+    "submitted_at": "2026-01-28T19:46-05:00",
+    "submitted_date": "2026-01-28",
+    "last_commit_date": "2026-01-28",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-02-07-CMU-TimeSeries.csv",
+    "reference_date": "2026-02-07",
+    "nominal_forecast_date": "2026-02-04",
+    "submitted_at": "2026-02-04T20:27-05:00",
+    "submitted_date": "2026-02-04",
+    "last_commit_date": "2026-02-04",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-02-14-CMU-TimeSeries.csv",
+    "reference_date": "2026-02-14",
+    "nominal_forecast_date": "2026-02-11",
+    "submitted_at": "2026-02-11T14:24-05:00",
+    "submitted_date": "2026-02-11",
+    "last_commit_date": "2026-02-11",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-02-21-CMU-TimeSeries.csv",
+    "reference_date": "2026-02-21",
+    "nominal_forecast_date": "2026-02-18",
+    "submitted_at": "2026-02-18T16:42-05:00",
+    "submitted_date": "2026-02-18",
+    "last_commit_date": "2026-02-18",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-02-28-CMU-TimeSeries.csv",
+    "reference_date": "2026-02-28",
+    "nominal_forecast_date": "2026-02-25",
+    "submitted_at": "2026-02-25T16:49-05:00",
+    "submitted_date": "2026-02-25",
+    "last_commit_date": "2026-02-25",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-03-07-CMU-TimeSeries.csv",
+    "reference_date": "2026-03-07",
+    "nominal_forecast_date": "2026-03-04",
+    "submitted_at": "2026-03-04T20:00-05:00",
+    "submitted_date": "2026-03-04",
+    "last_commit_date": "2026-03-04",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-03-14-CMU-TimeSeries.csv",
+    "reference_date": "2026-03-14",
+    "nominal_forecast_date": "2026-03-11",
+    "submitted_at": "2026-03-11T13:45-04:00",
+    "submitted_date": "2026-03-11",
+    "last_commit_date": "2026-03-11",
+    "n_commits": 2
+   },
+   {
+    "file": "2026-03-21-CMU-TimeSeries.csv",
+    "reference_date": "2026-03-21",
+    "nominal_forecast_date": "2026-03-18",
+    "submitted_at": "2026-03-18T19:20-04:00",
+    "submitted_date": "2026-03-18",
+    "last_commit_date": "2026-03-18",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-03-28-CMU-TimeSeries.csv",
+    "reference_date": "2026-03-28",
+    "nominal_forecast_date": "2026-03-25",
+    "submitted_at": "2026-03-25T17:01-04:00",
+    "submitted_date": "2026-03-25",
+    "last_commit_date": "2026-03-25",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-04-04-CMU-TimeSeries.csv",
+    "reference_date": "2026-04-04",
+    "nominal_forecast_date": "2026-04-01",
+    "submitted_at": "2026-04-01T13:35-04:00",
+    "submitted_date": "2026-04-01",
+    "last_commit_date": "2026-04-01",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-04-11-CMU-TimeSeries.csv",
+    "reference_date": "2026-04-11",
+    "nominal_forecast_date": "2026-04-08",
+    "submitted_at": "2026-04-08T18:02-04:00",
+    "submitted_date": "2026-04-08",
+    "last_commit_date": "2026-04-08",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-04-18-CMU-TimeSeries.csv",
+    "reference_date": "2026-04-18",
+    "nominal_forecast_date": "2026-04-15",
+    "submitted_at": "2026-04-15T16:20-04:00",
+    "submitted_date": "2026-04-15",
+    "last_commit_date": "2026-04-15",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-04-25-CMU-TimeSeries.csv",
+    "reference_date": "2026-04-25",
+    "nominal_forecast_date": "2026-04-22",
+    "submitted_at": "2026-04-22T19:02-04:00",
+    "submitted_date": "2026-04-22",
+    "last_commit_date": "2026-04-22",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-05-02-CMU-TimeSeries.csv",
+    "reference_date": "2026-05-02",
+    "nominal_forecast_date": "2026-04-29",
+    "submitted_at": "2026-04-29T16:18-04:00",
+    "submitted_date": "2026-04-29",
+    "last_commit_date": "2026-04-29",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-05-09-CMU-TimeSeries.csv",
+    "reference_date": "2026-05-09",
+    "nominal_forecast_date": "2026-05-06",
+    "submitted_at": "2026-05-06T13:58-04:00",
+    "submitted_date": "2026-05-06",
+    "last_commit_date": "2026-05-06",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-05-16-CMU-TimeSeries.csv",
+    "reference_date": "2026-05-16",
+    "nominal_forecast_date": "2026-05-13",
+    "submitted_at": "2026-05-13T13:26-04:00",
+    "submitted_date": "2026-05-13",
+    "last_commit_date": "2026-05-13",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-05-23-CMU-TimeSeries.csv",
+    "reference_date": "2026-05-23",
+    "nominal_forecast_date": "2026-05-20",
+    "submitted_at": "2026-05-20T19:14-04:00",
+    "submitted_date": "2026-05-20",
+    "last_commit_date": "2026-05-20",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-05-30-CMU-TimeSeries.csv",
+    "reference_date": "2026-05-30",
+    "nominal_forecast_date": "2026-05-27",
+    "submitted_at": "2026-05-27T20:51-04:00",
+    "submitted_date": "2026-05-27",
+    "last_commit_date": "2026-05-27",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-06-06-CMU-TimeSeries.csv",
+    "reference_date": "2026-06-06",
+    "nominal_forecast_date": "2026-06-03",
+    "submitted_at": "2026-06-03T18:18-04:00",
+    "submitted_date": "2026-06-03",
+    "last_commit_date": "2026-06-03",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-06-13-CMU-TimeSeries.csv",
+    "reference_date": "2026-06-13",
+    "nominal_forecast_date": "2026-06-10",
+    "submitted_at": "2026-06-10T23:41-04:00",
+    "submitted_date": "2026-06-10",
+    "last_commit_date": "2026-06-10",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-06-20-CMU-TimeSeries.csv",
+    "reference_date": "2026-06-20",
+    "nominal_forecast_date": "2026-06-17",
+    "submitted_at": "2026-06-17T16:58-04:00",
+    "submitted_date": "2026-06-17",
+    "last_commit_date": "2026-06-17",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-06-27-CMU-TimeSeries.csv",
+    "reference_date": "2026-06-27",
+    "nominal_forecast_date": "2026-06-24",
+    "submitted_at": "2026-06-24T13:44-04:00",
+    "submitted_date": "2026-06-24",
+    "last_commit_date": "2026-06-24",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-07-04-CMU-TimeSeries.csv",
+    "reference_date": "2026-07-04",
+    "nominal_forecast_date": "2026-07-01",
+    "submitted_at": "2026-07-01T15:16-04:00",
+    "submitted_date": "2026-07-01",
+    "last_commit_date": "2026-07-01",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-07-11-CMU-TimeSeries.csv",
+    "reference_date": "2026-07-11",
+    "nominal_forecast_date": "2026-07-08",
+    "submitted_at": "2026-07-08T16:44-04:00",
+    "submitted_date": "2026-07-08",
+    "last_commit_date": "2026-07-08",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-07-18-CMU-TimeSeries.csv",
+    "reference_date": "2026-07-18",
+    "nominal_forecast_date": "2026-07-15",
+    "submitted_at": "2026-07-15T15:34-04:00",
+    "submitted_date": "2026-07-15",
+    "last_commit_date": "2026-07-15",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-07-25-CMU-TimeSeries.csv",
+    "reference_date": "2026-07-25",
+    "nominal_forecast_date": "2026-07-22",
+    "submitted_at": "2026-07-22T13:58-04:00",
+    "submitted_date": "2026-07-22",
+    "last_commit_date": "2026-07-22",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-08-01-CMU-TimeSeries.csv",
+    "reference_date": "2026-08-01",
+    "nominal_forecast_date": "2026-07-29",
+    "submitted_at": "2026-07-29T17:10-04:00",
+    "submitted_date": "2026-07-29",
+    "last_commit_date": "2026-07-29",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-08-08-CMU-TimeSeries.csv",
+    "reference_date": "2026-08-08",
+    "nominal_forecast_date": "2026-08-05",
+    "submitted_at": "2026-08-05T17:44-04:00",
+    "submitted_date": "2026-08-05",
+    "last_commit_date": "2026-08-05",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-08-15-CMU-TimeSeries.csv",
+    "reference_date": "2026-08-15",
+    "nominal_forecast_date": "2026-08-12",
+    "submitted_at": "2026-08-12T15:45-04:00",
+    "submitted_date": "2026-08-12",
+    "last_commit_date": "2026-08-12",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-08-22-CMU-TimeSeries.csv",
+    "reference_date": "2026-08-22",
+    "nominal_forecast_date": "2026-08-19",
+    "submitted_at": "2026-08-19T21:19-04:00",
+    "submitted_date": "2026-08-19",
+    "last_commit_date": "2026-08-19",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-08-29-CMU-TimeSeries.csv",
+    "reference_date": "2026-08-29",
+    "nominal_forecast_date": "2026-08-26",
+    "submitted_at": "2026-08-26T17:34-04:00",
+    "submitted_date": "2026-08-26",
+    "last_commit_date": "2026-08-26",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-09-05-CMU-TimeSeries.csv",
+    "reference_date": "2026-09-05",
+    "nominal_forecast_date": "2026-09-02",
+    "submitted_at": "2026-09-02T17:10-04:00",
+    "submitted_date": "2026-09-02",
+    "last_commit_date": "2026-09-02",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-09-12-CMU-TimeSeries.csv",
+    "reference_date": "2026-09-12",
+    "nominal_forecast_date": "2026-09-09",
+    "submitted_at": "2026-09-09T16:45-04:00",
+    "submitted_date": "2026-09-09",
+    "last_commit_date": "2026-09-09",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-09-19-CMU-TimeSeries.csv",
+    "reference_date": "2026-09-19",
+    "nominal_forecast_date": "2026-09-16",
+    "submitted_at": "2026-09-16T18:53-04:00",
+    "submitted_date": "2026-09-16",
+    "last_commit_date": "2026-09-16",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-09-26-CMU-TimeSeries.csv",
+    "reference_date": "2026-09-26",
+    "nominal_forecast_date": "2026-09-23",
+    "submitted_at": "2026-09-23T18:42-04:00",
+    "submitted_date": "2026-09-23",
+    "last_commit_date": "2026-09-23",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-10-03-CMU-TimeSeries.csv",
+    "reference_date": "2026-10-03",
+    "nominal_forecast_date": "2026-09-30",
+    "submitted_at": "2026-09-30T19:43-04:00",
+    "submitted_date": "2026-09-30",
+    "last_commit_date": "2026-09-30",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-10-10-CMU-TimeSeries.csv",
+    "reference_date": "2026-10-10",
+    "nominal_forecast_date": "2026-10-07",
+    "submitted_at": "2026-10-07T19:14-04:00",
+    "submitted_date": "2026-10-07",
+    "last_commit_date": "2026-10-07",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-10-17-CMU-TimeSeries.csv",
+    "reference_date": "2026-10-17",
+    "nominal_forecast_date": "2026-10-14",
+    "submitted_at": "2026-10-14T18:47-04:00",
+    "submitted_date": "2026-10-14",
+    "last_commit_date": "2026-10-14",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-10-24-CMU-TimeSeries.csv",
+    "reference_date": "2026-10-24",
+    "nominal_forecast_date": "2026-10-21",
+    "submitted_at": "2026-10-21T22:33-04:00",
+    "submitted_date": "2026-10-21",
+    "last_commit_date": "2026-10-21",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-10-31-CMU-TimeSeries.csv",
+    "reference_date": "2026-10-31",
+    "nominal_forecast_date": "2026-10-28",
+    "submitted_at": "2026-10-28T19:58-04:00",
+    "submitted_date": "2026-10-28",
+    "last_commit_date": "2026-10-28",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-11-07-CMU-TimeSeries.csv",
+    "reference_date": "2026-11-07",
+    "nominal_forecast_date": "2026-11-04",
+    "submitted_at": "2026-11-04T17:27-05:00",
+    "submitted_date": "2026-11-04",
+    "last_commit_date": "2026-11-04",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-11-14-CMU-TimeSeries.csv",
+    "reference_date": "2026-11-14",
+    "nominal_forecast_date": "2026-11-11",
+    "submitted_at": "2026-11-12T15:58-05:00",
+    "submitted_date": "2026-11-12",
+    "last_commit_date": "2026-11-12",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-11-21-CMU-TimeSeries.csv",
+    "reference_date": "2026-11-21",
+    "nominal_forecast_date": "2026-11-18",
+    "submitted_at": "2026-11-18T16:17-05:00",
+    "submitted_date": "2026-11-18",
+    "last_commit_date": "2026-11-18",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-11-28-CMU-TimeSeries.csv",
+    "reference_date": "2026-11-28",
+    "nominal_forecast_date": "2026-11-25",
+    "submitted_at": "2026-11-25T17:34-05:00",
+    "submitted_date": "2026-11-25",
+    "last_commit_date": "2026-11-25",
+    "n_commits": 1
+   }
+  ],
+  "flu": [
+   {
+    "file": "2023-10-14-CMU-TimeSeries.csv",
+    "reference_date": "2023-10-14",
+    "nominal_forecast_date": "2023-10-11",
+    "submitted_at": "2023-10-11T19:24-04:00",
+    "submitted_date": "2023-10-11",
+    "last_commit_date": "2023-10-11",
+    "n_commits": 1
+   },
+   {
+    "file": "2023-10-21-CMU-TimeSeries.csv",
+    "reference_date": "2023-10-21",
+    "nominal_forecast_date": "2023-10-18",
+    "submitted_at": "2023-10-18T18:45-04:00",
+    "submitted_date": "2023-10-18",
+    "last_commit_date": "2023-10-18",
+    "n_commits": 1
+   },
+   {
+    "file": "2023-10-28-CMU-TimeSeries.csv",
+    "reference_date": "2023-10-28",
+    "nominal_forecast_date": "2023-10-25",
+    "submitted_at": "2023-10-25T17:50-04:00",
+    "submitted_date": "2023-10-25",
+    "last_commit_date": "2023-10-25",
+    "n_commits": 1
+   },
+   {
+    "file": "2023-11-04-CMU-TimeSeries.csv",
+    "reference_date": "2023-11-04",
+    "nominal_forecast_date": "2023-11-01",
+    "submitted_at": "2023-11-01T18:16-04:00",
+    "submitted_date": "2023-11-01",
+    "last_commit_date": "2023-11-01",
+    "n_commits": 1
+   },
+   {
+    "file": "2023-11-11-CMU-TimeSeries.csv",
+    "reference_date": "2023-11-11",
+    "nominal_forecast_date": "2023-11-08",
+    "submitted_at": "2023-11-08T19:26-05:00",
+    "submitted_date": "2023-11-08",
+    "last_commit_date": "2023-11-08",
+    "n_commits": 1
+   },
+   {
+    "file": "2023-11-18-CMU-TimeSeries.csv",
+    "reference_date": "2023-11-18",
+    "nominal_forecast_date": "2023-11-15",
+    "submitted_at": "2023-11-15T22:51-05:00",
+    "submitted_date": "2023-11-15",
+    "last_commit_date": "2023-11-15",
+    "n_commits": 1
+   },
+   {
+    "file": "2023-11-25-CMU-TimeSeries.csv",
+    "reference_date": "2023-11-25",
+    "nominal_forecast_date": "2023-11-22",
+    "submitted_at": "2023-11-23T17:37-05:00",
+    "submitted_date": "2023-11-23",
+    "last_commit_date": "2023-11-23",
+    "n_commits": 1
+   },
+   {
+    "file": "2023-12-02-CMU-TimeSeries.csv",
+    "reference_date": "2023-12-02",
+    "nominal_forecast_date": "2023-11-29",
+    "submitted_at": "2023-11-29T19:40-05:00",
+    "submitted_date": "2023-11-29",
+    "last_commit_date": "2023-11-29",
+    "n_commits": 1
+   },
+   {
+    "file": "2023-12-09-CMU-TimeSeries.csv",
+    "reference_date": "2023-12-09",
+    "nominal_forecast_date": "2023-12-06",
+    "submitted_at": "2023-12-06T20:09-05:00",
+    "submitted_date": "2023-12-06",
+    "last_commit_date": "2023-12-06",
+    "n_commits": 1
+   },
+   {
+    "file": "2023-12-16-CMU-TimeSeries.csv",
+    "reference_date": "2023-12-16",
+    "nominal_forecast_date": "2023-12-13",
+    "submitted_at": "2023-12-13T15:34-05:00",
+    "submitted_date": "2023-12-13",
+    "last_commit_date": "2023-12-13",
+    "n_commits": 1
+   },
+   {
+    "file": "2023-12-23-CMU-TimeSeries.csv",
+    "reference_date": "2023-12-23",
+    "nominal_forecast_date": "2023-12-20",
+    "submitted_at": "2023-12-20T15:26-05:00",
+    "submitted_date": "2023-12-20",
+    "last_commit_date": "2023-12-20",
+    "n_commits": 1
+   },
+   {
+    "file": "2023-12-30-CMU-TimeSeries.csv",
+    "reference_date": "2023-12-30",
+    "nominal_forecast_date": "2023-12-27",
+    "submitted_at": "2023-12-27T16:01-05:00",
+    "submitted_date": "2023-12-27",
+    "last_commit_date": "2023-12-27",
+    "n_commits": 1
+   },
+   {
+    "file": "2024-01-06-CMU-TimeSeries.csv",
+    "reference_date": "2024-01-06",
+    "nominal_forecast_date": "2024-01-03",
+    "submitted_at": "2024-01-03T19:25-05:00",
+    "submitted_date": "2024-01-03",
+    "last_commit_date": "2024-01-03",
+    "n_commits": 1
+   },
+   {
+    "file": "2024-01-13-CMU-TimeSeries.csv",
+    "reference_date": "2024-01-13",
+    "nominal_forecast_date": "2024-01-10",
+    "submitted_at": "2024-01-10T18:47-05:00",
+    "submitted_date": "2024-01-10",
+    "last_commit_date": "2024-01-10",
+    "n_commits": 1
+   },
+   {
+    "file": "2024-01-20-CMU-TimeSeries.csv",
+    "reference_date": "2024-01-20",
+    "nominal_forecast_date": "2024-01-17",
+    "submitted_at": "2024-01-17T18:12-05:00",
+    "submitted_date": "2024-01-17",
+    "last_commit_date": "2024-01-17",
+    "n_commits": 1
+   },
+   {
+    "file": "2024-01-27-CMU-TimeSeries.csv",
+    "reference_date": "2024-01-27",
+    "nominal_forecast_date": "2024-01-24",
+    "submitted_at": "2024-01-24T17:56-05:00",
+    "submitted_date": "2024-01-24",
+    "last_commit_date": "2024-01-24",
+    "n_commits": 1
+   },
+   {
+    "file": "2024-02-03-CMU-TimeSeries.csv",
+    "reference_date": "2024-02-03",
+    "nominal_forecast_date": "2024-01-31",
+    "submitted_at": "2024-01-31T18:12-05:00",
+    "submitted_date": "2024-01-31",
+    "last_commit_date": "2024-01-31",
+    "n_commits": 1
+   },
+   {
+    "file": "2024-02-10-CMU-TimeSeries.csv",
+    "reference_date": "2024-02-10",
+    "nominal_forecast_date": "2024-02-07",
+    "submitted_at": "2024-02-07T16:44-05:00",
+    "submitted_date": "2024-02-07",
+    "last_commit_date": "2024-02-07",
+    "n_commits": 1
+   },
+   {
+    "file": "2024-02-24-CMU-TimeSeries.csv",
+    "reference_date": "2024-02-24",
+    "nominal_forecast_date": "2024-02-21",
+    "submitted_at": "2024-02-21T18:15-05:00",
+    "submitted_date": "2024-02-21",
+    "last_commit_date": "2024-02-21",
+    "n_commits": 1
+   },
+   {
+    "file": "2024-03-02-CMU-TimeSeries.csv",
+    "reference_date": "2024-03-02",
+    "nominal_forecast_date": "2024-02-28",
+    "submitted_at": "2024-02-28T18:50-05:00",
+    "submitted_date": "2024-02-28",
+    "last_commit_date": "2024-02-28",
+    "n_commits": 1
+   },
+   {
+    "file": "2024-03-09-CMU-TimeSeries.csv",
+    "reference_date": "2024-03-09",
+    "nominal_forecast_date": "2024-03-06",
+    "submitted_at": "2024-03-06T17:20-05:00",
+    "submitted_date": "2024-03-06",
+    "last_commit_date": "2024-03-06",
+    "n_commits": 1
+   },
+   {
+    "file": "2024-03-16-CMU-TimeSeries.csv",
+    "reference_date": "2024-03-16",
+    "nominal_forecast_date": "2024-03-13",
+    "submitted_at": "2024-03-13T15:59-04:00",
+    "submitted_date": "2024-03-13",
+    "last_commit_date": "2024-03-13",
+    "n_commits": 1
+   },
+   {
+    "file": "2024-03-30-CMU-TimeSeries.csv",
+    "reference_date": "2024-03-30",
+    "nominal_forecast_date": "2024-03-27",
+    "submitted_at": "2024-03-27T17:56-04:00",
+    "submitted_date": "2024-03-27",
+    "last_commit_date": "2024-03-27",
+    "n_commits": 1
+   },
+   {
+    "file": "2024-04-06-CMU-TimeSeries.csv",
+    "reference_date": "2024-04-06",
+    "nominal_forecast_date": "2024-04-03",
+    "submitted_at": "2024-04-03T16:14-04:00",
+    "submitted_date": "2024-04-03",
+    "last_commit_date": "2024-04-03",
+    "n_commits": 1
+   },
+   {
+    "file": "2024-04-13-CMU-TimeSeries.csv",
+    "reference_date": "2024-04-13",
+    "nominal_forecast_date": "2024-04-10",
+    "submitted_at": "2024-04-11T19:05-04:00",
+    "submitted_date": "2024-04-11",
+    "last_commit_date": "2024-04-11",
+    "n_commits": 1
+   },
+   {
+    "file": "2024-04-20-CMU-TimeSeries.csv",
+    "reference_date": "2024-04-20",
+    "nominal_forecast_date": "2024-04-17",
+    "submitted_at": "2024-04-17T18:13-04:00",
+    "submitted_date": "2024-04-17",
+    "last_commit_date": "2024-04-17",
+    "n_commits": 1
+   },
+   {
+    "file": "2024-04-27-CMU-TimeSeries.csv",
+    "reference_date": "2024-04-27",
+    "nominal_forecast_date": "2024-04-24",
+    "submitted_at": "2024-04-24T18:52-04:00",
+    "submitted_date": "2024-04-24",
+    "last_commit_date": "2024-04-24",
+    "n_commits": 1
+   },
+   {
+    "file": "2024-05-04-CMU-TimeSeries.csv",
+    "reference_date": "2024-05-04",
+    "nominal_forecast_date": "2024-05-01",
+    "submitted_at": "2024-05-01T16:26-04:00",
+    "submitted_date": "2024-05-01",
+    "last_commit_date": "2024-05-01",
+    "n_commits": 1
+   },
+   {
+    "file": "2024-11-23-CMU-TimeSeries.csv",
+    "reference_date": "2024-11-23",
+    "nominal_forecast_date": "2024-11-20",
+    "submitted_at": "2024-11-20T20:38-05:00",
+    "submitted_date": "2024-11-20",
+    "last_commit_date": "2024-11-21",
+    "n_commits": 2
+   },
+   {
+    "file": "2024-11-30-CMU-TimeSeries.csv",
+    "reference_date": "2024-11-30",
+    "nominal_forecast_date": "2024-11-27",
+    "submitted_at": "2024-11-26T18:19-05:00",
+    "submitted_date": "2024-11-26",
+    "last_commit_date": "2024-11-27",
+    "n_commits": 3
+   },
+   {
+    "file": "2024-12-07-CMU-TimeSeries.csv",
+    "reference_date": "2024-12-07",
+    "nominal_forecast_date": "2024-12-04",
+    "submitted_at": "2024-12-04T16:24-05:00",
+    "submitted_date": "2024-12-04",
+    "last_commit_date": "2024-12-04",
+    "n_commits": 1
+   },
+   {
+    "file": "2024-12-14-CMU-TimeSeries.csv",
+    "reference_date": "2024-12-14",
+    "nominal_forecast_date": "2024-12-11",
+    "submitted_at": "2024-12-11T19:11-05:00",
+    "submitted_date": "2024-12-11",
+    "last_commit_date": "2024-12-11",
+    "n_commits": 3
+   },
+   {
+    "file": "2024-12-21-CMU-TimeSeries.csv",
+    "reference_date": "2024-12-21",
+    "nominal_forecast_date": "2024-12-18",
+    "submitted_at": "2024-12-18T13:26-05:00",
+    "submitted_date": "2024-12-18",
+    "last_commit_date": "2024-12-18",
+    "n_commits": 1
+   },
+   {
+    "file": "2024-12-28-CMU-TimeSeries.csv",
+    "reference_date": "2024-12-28",
+    "nominal_forecast_date": "2024-12-25",
+    "submitted_at": "2024-12-26T15:36-05:00",
+    "submitted_date": "2024-12-26",
+    "last_commit_date": "2024-12-26",
+    "n_commits": 2
+   },
+   {
+    "file": "2025-01-04-CMU-TimeSeries.csv",
+    "reference_date": "2025-01-04",
+    "nominal_forecast_date": "2025-01-01",
+    "submitted_at": "2025-01-02T19:16-05:00",
+    "submitted_date": "2025-01-02",
+    "last_commit_date": "2025-01-02",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-01-11-CMU-TimeSeries.csv",
+    "reference_date": "2025-01-11",
+    "nominal_forecast_date": "2025-01-08",
+    "submitted_at": "2025-01-08T20:54-05:00",
+    "submitted_date": "2025-01-08",
+    "last_commit_date": "2025-01-08",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-01-18-CMU-TimeSeries.csv",
+    "reference_date": "2025-01-18",
+    "nominal_forecast_date": "2025-01-15",
+    "submitted_at": "2025-01-15T15:39-05:00",
+    "submitted_date": "2025-01-15",
+    "last_commit_date": "2025-01-15",
+    "n_commits": 2
+   },
+   {
+    "file": "2025-02-01-CMU-TimeSeries.csv",
+    "reference_date": "2025-02-01",
+    "nominal_forecast_date": "2025-01-29",
+    "submitted_at": "2025-01-29T18:12-05:00",
+    "submitted_date": "2025-01-29",
+    "last_commit_date": "2025-01-29",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-02-08-CMU-TimeSeries.csv",
+    "reference_date": "2025-02-08",
+    "nominal_forecast_date": "2025-02-05",
+    "submitted_at": "2025-02-05T17:25-05:00",
+    "submitted_date": "2025-02-05",
+    "last_commit_date": "2025-02-05",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-02-15-CMU-TimeSeries.csv",
+    "reference_date": "2025-02-15",
+    "nominal_forecast_date": "2025-02-12",
+    "submitted_at": "2025-02-12T20:39-05:00",
+    "submitted_date": "2025-02-12",
+    "last_commit_date": "2025-02-12",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-02-22-CMU-TimeSeries.csv",
+    "reference_date": "2025-02-22",
+    "nominal_forecast_date": "2025-02-19",
+    "submitted_at": "2025-02-19T20:05-05:00",
+    "submitted_date": "2025-02-19",
+    "last_commit_date": "2025-02-19",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-03-01-CMU-TimeSeries.csv",
+    "reference_date": "2025-03-01",
+    "nominal_forecast_date": "2025-02-26",
+    "submitted_at": "2025-02-26T15:31-05:00",
+    "submitted_date": "2025-02-26",
+    "last_commit_date": "2025-02-26",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-03-08-CMU-TimeSeries.csv",
+    "reference_date": "2025-03-08",
+    "nominal_forecast_date": "2025-03-05",
+    "submitted_at": "2025-03-05T15:02-05:00",
+    "submitted_date": "2025-03-05",
+    "last_commit_date": "2025-03-05",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-03-15-CMU-TimeSeries.csv",
+    "reference_date": "2025-03-15",
+    "nominal_forecast_date": "2025-03-12",
+    "submitted_at": "2025-03-12T13:51-04:00",
+    "submitted_date": "2025-03-12",
+    "last_commit_date": "2025-03-12",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-03-22-CMU-TimeSeries.csv",
+    "reference_date": "2025-03-22",
+    "nominal_forecast_date": "2025-03-19",
+    "submitted_at": "2025-03-19T15:11-04:00",
+    "submitted_date": "2025-03-19",
+    "last_commit_date": "2025-03-19",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-03-29-CMU-TimeSeries.csv",
+    "reference_date": "2025-03-29",
+    "nominal_forecast_date": "2025-03-26",
+    "submitted_at": "2025-03-26T16:19-04:00",
+    "submitted_date": "2025-03-26",
+    "last_commit_date": "2025-03-26",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-04-05-CMU-TimeSeries.csv",
+    "reference_date": "2025-04-05",
+    "nominal_forecast_date": "2025-04-02",
+    "submitted_at": "2025-04-02T18:34-04:00",
+    "submitted_date": "2025-04-02",
+    "last_commit_date": "2025-04-02",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-04-12-CMU-TimeSeries.csv",
+    "reference_date": "2025-04-12",
+    "nominal_forecast_date": "2025-04-09",
+    "submitted_at": "2025-04-09T14:30-04:00",
+    "submitted_date": "2025-04-09",
+    "last_commit_date": "2025-04-09",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-04-19-CMU-TimeSeries.csv",
+    "reference_date": "2025-04-19",
+    "nominal_forecast_date": "2025-04-16",
+    "submitted_at": "2025-04-16T19:12-04:00",
+    "submitted_date": "2025-04-16",
+    "last_commit_date": "2025-04-16",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-04-26-CMU-TimeSeries.csv",
+    "reference_date": "2025-04-26",
+    "nominal_forecast_date": "2025-04-23",
+    "submitted_at": "2025-04-23T14:31-04:00",
+    "submitted_date": "2025-04-23",
+    "last_commit_date": "2025-04-23",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-05-03-CMU-TimeSeries.csv",
+    "reference_date": "2025-05-03",
+    "nominal_forecast_date": "2025-04-30",
+    "submitted_at": "2025-04-30T15:59-04:00",
+    "submitted_date": "2025-04-30",
+    "last_commit_date": "2025-04-30",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-05-10-CMU-TimeSeries.csv",
+    "reference_date": "2025-05-10",
+    "nominal_forecast_date": "2025-05-07",
+    "submitted_at": "2025-05-07T16:10-04:00",
+    "submitted_date": "2025-05-07",
+    "last_commit_date": "2025-05-07",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-05-17-CMU-TimeSeries.csv",
+    "reference_date": "2025-05-17",
+    "nominal_forecast_date": "2025-05-14",
+    "submitted_at": "2025-05-14T13:05-04:00",
+    "submitted_date": "2025-05-14",
+    "last_commit_date": "2025-05-14",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-05-24-CMU-TimeSeries.csv",
+    "reference_date": "2025-05-24",
+    "nominal_forecast_date": "2025-05-21",
+    "submitted_at": "2025-05-21T19:48-04:00",
+    "submitted_date": "2025-05-21",
+    "last_commit_date": "2025-05-21",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-05-31-CMU-TimeSeries.csv",
+    "reference_date": "2025-05-31",
+    "nominal_forecast_date": "2025-05-28",
+    "submitted_at": "2025-05-28T14:12-04:00",
+    "submitted_date": "2025-05-28",
+    "last_commit_date": "2025-05-28",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-10-18-CMU-TimeSeries.csv",
+    "reference_date": "2025-10-18",
+    "nominal_forecast_date": "2025-10-15",
+    "submitted_at": "2025-10-15T18:45-04:00",
+    "submitted_date": "2025-10-15",
+    "last_commit_date": "2025-10-15",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-11-22-CMU-TimeSeries.csv",
+    "reference_date": "2025-11-22",
+    "nominal_forecast_date": "2025-11-19",
+    "submitted_at": "2025-11-19T18:34-05:00",
+    "submitted_date": "2025-11-19",
+    "last_commit_date": "2025-11-19",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-11-29-CMU-TimeSeries.csv",
+    "reference_date": "2025-11-29",
+    "nominal_forecast_date": "2025-11-26",
+    "submitted_at": "2025-11-26T15:31-05:00",
+    "submitted_date": "2025-11-26",
+    "last_commit_date": "2025-11-26",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-12-06-CMU-TimeSeries.csv",
+    "reference_date": "2025-12-06",
+    "nominal_forecast_date": "2025-12-03",
+    "submitted_at": "2025-12-03T17:29-05:00",
+    "submitted_date": "2025-12-03",
+    "last_commit_date": "2025-12-03",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-12-13-CMU-TimeSeries.csv",
+    "reference_date": "2025-12-13",
+    "nominal_forecast_date": "2025-12-10",
+    "submitted_at": "2025-12-10T14:43-05:00",
+    "submitted_date": "2025-12-10",
+    "last_commit_date": "2025-12-10",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-12-20-CMU-TimeSeries.csv",
+    "reference_date": "2025-12-20",
+    "nominal_forecast_date": "2025-12-17",
+    "submitted_at": "2025-12-17T14:38-05:00",
+    "submitted_date": "2025-12-17",
+    "last_commit_date": "2025-12-17",
+    "n_commits": 1
+   },
+   {
+    "file": "2025-12-27-CMU-TimeSeries.csv",
+    "reference_date": "2025-12-27",
+    "nominal_forecast_date": "2025-12-24",
+    "submitted_at": "2025-12-29T14:25-05:00",
+    "submitted_date": "2025-12-29",
+    "last_commit_date": "2025-12-29",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-01-03-CMU-TimeSeries.csv",
+    "reference_date": "2026-01-03",
+    "nominal_forecast_date": "2025-12-31",
+    "submitted_at": "2025-12-31T13:56-05:00",
+    "submitted_date": "2025-12-31",
+    "last_commit_date": "2025-12-31",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-01-10-CMU-TimeSeries.csv",
+    "reference_date": "2026-01-10",
+    "nominal_forecast_date": "2026-01-07",
+    "submitted_at": "2026-01-07T14:18-05:00",
+    "submitted_date": "2026-01-07",
+    "last_commit_date": "2026-01-07",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-01-17-CMU-TimeSeries.csv",
+    "reference_date": "2026-01-17",
+    "nominal_forecast_date": "2026-01-14",
+    "submitted_at": "2026-01-14T18:07-05:00",
+    "submitted_date": "2026-01-14",
+    "last_commit_date": "2026-01-14",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-01-24-CMU-TimeSeries.csv",
+    "reference_date": "2026-01-24",
+    "nominal_forecast_date": "2026-01-21",
+    "submitted_at": "2026-01-21T15:46-05:00",
+    "submitted_date": "2026-01-21",
+    "last_commit_date": "2026-01-21",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-01-31-CMU-TimeSeries.csv",
+    "reference_date": "2026-01-31",
+    "nominal_forecast_date": "2026-01-28",
+    "submitted_at": "2026-01-28T19:43-05:00",
+    "submitted_date": "2026-01-28",
+    "last_commit_date": "2026-01-28",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-02-07-CMU-TimeSeries.csv",
+    "reference_date": "2026-02-07",
+    "nominal_forecast_date": "2026-02-04",
+    "submitted_at": "2026-02-04T20:24-05:00",
+    "submitted_date": "2026-02-04",
+    "last_commit_date": "2026-02-04",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-02-14-CMU-TimeSeries.csv",
+    "reference_date": "2026-02-14",
+    "nominal_forecast_date": "2026-02-11",
+    "submitted_at": "2026-02-11T14:58-05:00",
+    "submitted_date": "2026-02-11",
+    "last_commit_date": "2026-02-11",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-02-21-CMU-TimeSeries.csv",
+    "reference_date": "2026-02-21",
+    "nominal_forecast_date": "2026-02-18",
+    "submitted_at": "2026-02-18T16:40-05:00",
+    "submitted_date": "2026-02-18",
+    "last_commit_date": "2026-02-18",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-02-28-CMU-TimeSeries.csv",
+    "reference_date": "2026-02-28",
+    "nominal_forecast_date": "2026-02-25",
+    "submitted_at": "2026-02-25T16:44-05:00",
+    "submitted_date": "2026-02-25",
+    "last_commit_date": "2026-02-25",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-03-07-CMU-TimeSeries.csv",
+    "reference_date": "2026-03-07",
+    "nominal_forecast_date": "2026-03-04",
+    "submitted_at": "2026-03-04T19:58-05:00",
+    "submitted_date": "2026-03-04",
+    "last_commit_date": "2026-03-04",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-03-14-CMU-TimeSeries.csv",
+    "reference_date": "2026-03-14",
+    "nominal_forecast_date": "2026-03-11",
+    "submitted_at": "2026-03-11T16:27-04:00",
+    "submitted_date": "2026-03-11",
+    "last_commit_date": "2026-03-11",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-03-21-CMU-TimeSeries.csv",
+    "reference_date": "2026-03-21",
+    "nominal_forecast_date": "2026-03-18",
+    "submitted_at": "2026-03-18T19:20-04:00",
+    "submitted_date": "2026-03-18",
+    "last_commit_date": "2026-03-18",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-03-28-CMU-TimeSeries.csv",
+    "reference_date": "2026-03-28",
+    "nominal_forecast_date": "2026-03-25",
+    "submitted_at": "2026-03-25T16:57-04:00",
+    "submitted_date": "2026-03-25",
+    "last_commit_date": "2026-03-25",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-04-04-CMU-TimeSeries.csv",
+    "reference_date": "2026-04-04",
+    "nominal_forecast_date": "2026-04-01",
+    "submitted_at": "2026-04-01T12:55-04:00",
+    "submitted_date": "2026-04-01",
+    "last_commit_date": "2026-04-01",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-04-11-CMU-TimeSeries.csv",
+    "reference_date": "2026-04-11",
+    "nominal_forecast_date": "2026-04-08",
+    "submitted_at": "2026-04-08T17:48-04:00",
+    "submitted_date": "2026-04-08",
+    "last_commit_date": "2026-04-08",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-04-25-CMU-TimeSeries.csv",
+    "reference_date": "2026-04-25",
+    "nominal_forecast_date": "2026-04-22",
+    "submitted_at": "2026-04-22T19:21-04:00",
+    "submitted_date": "2026-04-22",
+    "last_commit_date": "2026-04-22",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-05-02-CMU-TimeSeries.csv",
+    "reference_date": "2026-05-02",
+    "nominal_forecast_date": "2026-04-29",
+    "submitted_at": "2026-04-29T16:13-04:00",
+    "submitted_date": "2026-04-29",
+    "last_commit_date": "2026-04-29",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-05-09-CMU-TimeSeries.csv",
+    "reference_date": "2026-05-09",
+    "nominal_forecast_date": "2026-05-06",
+    "submitted_at": "2026-05-06T13:28-04:00",
+    "submitted_date": "2026-05-06",
+    "last_commit_date": "2026-05-06",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-05-16-CMU-TimeSeries.csv",
+    "reference_date": "2026-05-16",
+    "nominal_forecast_date": "2026-05-13",
+    "submitted_at": "2026-05-13T13:19-04:00",
+    "submitted_date": "2026-05-13",
+    "last_commit_date": "2026-05-13",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-05-23-CMU-TimeSeries.csv",
+    "reference_date": "2026-05-23",
+    "nominal_forecast_date": "2026-05-20",
+    "submitted_at": "2026-05-20T18:56-04:00",
+    "submitted_date": "2026-05-20",
+    "last_commit_date": "2026-05-20",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-05-30-CMU-TimeSeries.csv",
+    "reference_date": "2026-05-30",
+    "nominal_forecast_date": "2026-05-27",
+    "submitted_at": "2026-05-27T18:08-04:00",
+    "submitted_date": "2026-05-27",
+    "last_commit_date": "2026-05-27",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-10-10-CMU-TimeSeries.csv",
+    "reference_date": "2026-10-10",
+    "nominal_forecast_date": "2026-10-07",
+    "submitted_at": "2026-10-07T19:11-04:00",
+    "submitted_date": "2026-10-07",
+    "last_commit_date": "2026-10-07",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-10-17-CMU-TimeSeries.csv",
+    "reference_date": "2026-10-17",
+    "nominal_forecast_date": "2026-10-14",
+    "submitted_at": "2026-10-14T18:50-04:00",
+    "submitted_date": "2026-10-14",
+    "last_commit_date": "2026-10-14",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-10-24-CMU-TimeSeries.csv",
+    "reference_date": "2026-10-24",
+    "nominal_forecast_date": "2026-10-21",
+    "submitted_at": "2026-10-21T18:49-04:00",
+    "submitted_date": "2026-10-21",
+    "last_commit_date": "2026-10-21",
+    "n_commits": 2
+   },
+   {
+    "file": "2026-10-31-CMU-TimeSeries.csv",
+    "reference_date": "2026-10-31",
+    "nominal_forecast_date": "2026-10-28",
+    "submitted_at": "2026-10-28T20:00-04:00",
+    "submitted_date": "2026-10-28",
+    "last_commit_date": "2026-10-28",
+    "n_commits": 2
+   },
+   {
+    "file": "2026-11-07-CMU-TimeSeries.csv",
+    "reference_date": "2026-11-07",
+    "nominal_forecast_date": "2026-11-04",
+    "submitted_at": "2026-11-04T17:50-05:00",
+    "submitted_date": "2026-11-04",
+    "last_commit_date": "2026-11-04",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-11-14-CMU-TimeSeries.csv",
+    "reference_date": "2026-11-14",
+    "nominal_forecast_date": "2026-11-11",
+    "submitted_at": "2026-11-12T17:28-05:00",
+    "submitted_date": "2026-11-12",
+    "last_commit_date": "2026-11-12",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-11-21-CMU-TimeSeries.csv",
+    "reference_date": "2026-11-21",
+    "nominal_forecast_date": "2026-11-18",
+    "submitted_at": "2026-11-18T16:41-05:00",
+    "submitted_date": "2026-11-18",
+    "last_commit_date": "2026-11-18",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-11-28-CMU-TimeSeries.csv",
+    "reference_date": "2026-11-28",
+    "nominal_forecast_date": "2026-11-25",
+    "submitted_at": "2026-11-25T17:58-05:00",
+    "submitted_date": "2026-11-25",
+    "last_commit_date": "2026-11-25",
+    "n_commits": 1
+   }
+  ],
+  "rsv": [
+   {
+    "file": "2026-10-17-CMU-TimeSeries.csv",
+    "reference_date": "2026-10-17",
+    "nominal_forecast_date": "2026-10-14",
+    "submitted_at": "2026-10-14T19:09-04:00",
+    "submitted_date": "2026-10-14",
+    "last_commit_date": "2026-10-14",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-10-24-CMU-TimeSeries.csv",
+    "reference_date": "2026-10-24",
+    "nominal_forecast_date": "2026-10-21",
+    "submitted_at": "2026-10-21T19:30-04:00",
+    "submitted_date": "2026-10-21",
+    "last_commit_date": "2026-10-21",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-10-31-CMU-TimeSeries.csv",
+    "reference_date": "2026-10-31",
+    "nominal_forecast_date": "2026-10-28",
+    "submitted_at": "2026-10-28T20:44-04:00",
+    "submitted_date": "2026-10-28",
+    "last_commit_date": "2026-10-28",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-11-07-CMU-TimeSeries.csv",
+    "reference_date": "2026-11-07",
+    "nominal_forecast_date": "2026-11-04",
+    "submitted_at": "2026-11-04T16:40-05:00",
+    "submitted_date": "2026-11-04",
+    "last_commit_date": "2026-11-04",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-11-14-CMU-TimeSeries.csv",
+    "reference_date": "2026-11-14",
+    "nominal_forecast_date": "2026-11-11",
+    "submitted_at": "2026-11-12T16:53-05:00",
+    "submitted_date": "2026-11-12",
+    "last_commit_date": "2026-11-12",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-11-21-CMU-TimeSeries.csv",
+    "reference_date": "2026-11-21",
+    "nominal_forecast_date": "2026-11-18",
+    "submitted_at": "2026-11-18T15:49-05:00",
+    "submitted_date": "2026-11-18",
+    "last_commit_date": "2026-11-18",
+    "n_commits": 1
+   },
+   {
+    "file": "2026-11-28-CMU-TimeSeries.csv",
+    "reference_date": "2026-11-28",
+    "nominal_forecast_date": "2026-11-25",
+    "submitted_at": "2026-11-25T17:43-05:00",
+    "submitted_date": "2026-11-25",
+    "last_commit_date": "2026-11-25",
+    "n_commits": 1
+   }
+  ]
+ }
+}
