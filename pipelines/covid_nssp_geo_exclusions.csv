@@ -15,6 +15,21 @@ forecast_date,forecaster,geo_value,ahead,weight
 2024-10-01, revision_aware, all, 0, 1
 2024-10-01, revision_aware, us,, 0
 ##################
+# Dec 2
+##################
+2026-12-02, all, mp,, 0
+2026-12-02, windowed_seasonal, all,, 3
+2026-12-02, windowed_seasonal_extra_sources, all,, 0.5
+2026-12-02, climate_linear, all,, 3
+2026-12-02, linear_no_population_scale, all,, 3
+2026-12-02, linearlog, all,, 0
+2026-12-02, climate_base, all,, 2
+2026-12-02, climate_geo_agged, all,, 0
+2026-12-02, climate_quantile_extrapolated, all,, 0
+2026-12-02, revision_aware, all, -1, 10
+2026-12-02, revision_aware, all, 0, 1
+2026-12-02, revision_aware, us,, 0
+##################
 # Nov 25
 ##################
 2026-11-25, all, mp,, 0
