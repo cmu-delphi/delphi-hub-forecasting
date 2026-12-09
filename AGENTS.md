@@ -54,6 +54,7 @@ Each project in `_targets.yaml` maps a pipeline script to a store directory of t
 - `pipelines/*_geo_exclusions.csv` — per-date/geo forecaster ensemble weights, edited by hand to tune weekly submissions; `*_data_substitutions.csv` — manual data corrections.
 - `scripts/reports/` — Rmd/qmd report sources rendered into `reports/` (the Netlify site).
 - `aux_data/` — non-public input data, synced from S3.
+- `starter/` — small backtest project (`flu_hosp_starter`, `just run flu starter`) for plugging in a new flu forecaster and comparing it with `windowed_seasonal`; reuses `R/`. See `starter/README.md`.
 
 Forecaster functions follow the signature `function(epi_data, outcome, ahead = 1, ...)` with `extra_sources` (exogenous columns) and `filter_source` (select source from a joined multi-source archive; `""` means use augmented data from all sources). Extra `...` args flow to `default_args_list` (epipredict training/prediction control). To add one, copy `R/forecasters/forecaster_scaled_pop.R`, register it in `g_forecaster_parameter_combinations`, and iterate with most other forecasters commented out and few forecast dates. See README.md "Adding a new forecaster".
 

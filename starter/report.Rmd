@@ -1,0 +1,139 @@
+---
+title: "Starter backtest: your forecaster vs the reference"
+date: "Rendered: `r format(Sys.time(), '%Y-%m-%d %H:%M')`"
+output:
+  html_document:
+    code_folding: hide
+    toc: true
+params:
+  scores: ""
+  forecasts: ""
+  truth: ""
+  grid: ""
+  reference: "windowed_seasonal"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(fig.align = "center", message = FALSE, warning = FALSE, cache = FALSE)
+suppressPackageStartupMessages(source(here::here("R", "load_all.R")))
+ggplot2::theme_set(ggplot2::theme_bw())
+ref <- params$reference
+# Cross-geo means use states only; "us" is shown separately.
+scores <- params$scores %>% filter(geo_level == "state")
+```
+
+How to read this: every forecaster is scored by the weighted interval score
+(WIS; lower is better) on the **same** (forecast date, ahead, state) cells, so a
+forecaster that skips hard cells cannot look better. "Relative WIS" is the
+forecaster's mean WIS divided by `r ref`'s; below 1 beats it.
+
+## The cells being compared
+
+```{r shared}
+keys <- c("forecast_date", "ahead", "geo_value")
+n_fc <- n_distinct(scores$forecaster)
+shared <- scores %>%
+  count(across(all_of(keys))) %>%
+  filter(n == n_fc) %>%
+  select(-n)
+scores <- scores %>% inner_join(shared, by = keys)
+dropped <- params$scores %>% filter(geo_level == "state") %>% anti_join(shared, by = keys)
+```
+
+`r nrow(shared)` shared cells across `r n_distinct(shared$forecast_date)` forecast dates and
+`r n_distinct(shared$geo_value)` states. `r nrow(dropped)` forecaster-cells were dropped because some
+forecaster had no forecast there (late data, excluded geos, or no truth yet).
+
+## Overall
+
+```{r overall}
+overall <- scores %>%
+  group_by(forecaster) %>%
+  summarize(
+    wis = mean(wis), ae_median = mean(ae_median),
+    coverage_50 = mean(interval_coverage_50), coverage_90 = mean(interval_coverage_90),
+    .groups = "drop"
+  ) %>%
+  mutate(relative_wis = wis / wis[forecaster == ref]) %>%
+  arrange(relative_wis)
+knitr::kable(overall, digits = 3)
+```
+
+Coverage should sit near 0.5 and 0.9. Much lower means the intervals are too narrow.
+
+## By ahead
+
+Ahead -1 is the last week already observed (it measures how well revisions are
+predicted), 0 is the current week, 1 to 3 are the future weeks.
+
+```{r by-ahead}
+by_ahead <- scores %>%
+  group_by(forecaster, ahead) %>%
+  summarize(wis = mean(wis), .groups = "drop") %>%
+  group_by(ahead) %>%
+  mutate(relative_wis = wis / wis[forecaster == ref]) %>%
+  ungroup()
+ggplot(by_ahead, aes(ahead, relative_wis, color = forecaster)) +
+  geom_hline(yintercept = 1, linetype = 2) +
+  geom_line() +
+  geom_point() +
+  labs(y = paste("WIS relative to", ref))
+```
+
+## By forecast date
+
+```{r by-date}
+by_date <- scores %>%
+  group_by(forecaster, forecast_date) %>%
+  summarize(wis = mean(wis), .groups = "drop")
+ggplot(by_date, aes(forecast_date, wis, color = forecaster)) +
+  geom_line() +
+  geom_point() +
+  labs(y = "mean WIS across states and aheads")
+```
+
+## Where the forecaster loses most
+
+Ten state-dates where each non-reference forecaster is furthest behind `r ref`.
+
+```{r worst}
+scores %>%
+  select(forecaster, all_of(keys), wis) %>%
+  tidyr::pivot_wider(names_from = forecaster, values_from = wis) %>%
+  tidyr::pivot_longer(-c(all_of(keys), all_of(ref)), names_to = "forecaster", values_to = "wis") %>%
+  mutate(excess = wis - .data[[ref]]) %>%
+  group_by(forecaster) %>%
+  slice_max(excess, n = 10) %>%
+  ungroup() %>%
+  knitr::kable(digits = 1)
+```
+
+## Forecasts against truth
+
+Latest forecast date, the nation and three large states: the 50% and 90% bands and the median.
+
+```{r fans, fig.height = 9, fig.width = 10}
+last_date <- max(params$forecasts$forecast_date)
+geos <- c("us", "ca", "ny", "tx")
+truth <- params$truth %>%
+  filter(geo_value %in% geos, time_value > last_date - 7 * 20) %>%
+  rename(target_end_date = time_value)
+fc <- params$forecasts %>%
+  filter(forecast_date == last_date, geo_value %in% geos, quantile %in% c(0.05, 0.25, 0.5, 0.75, 0.95)) %>%
+  tidyr::pivot_wider(names_from = quantile, values_from = value, names_prefix = "q")
+ggplot() +
+  geom_ribbon(data = fc, aes(target_end_date, ymin = q0.05, ymax = q0.95, fill = forecaster), alpha = 0.15) +
+  geom_ribbon(data = fc, aes(target_end_date, ymin = q0.25, ymax = q0.75, fill = forecaster), alpha = 0.3) +
+  geom_line(data = fc, aes(target_end_date, q0.5, color = forecaster)) +
+  geom_line(data = truth, aes(target_end_date, value)) +
+  facet_wrap(~geo_value, scales = "free_y") +
+  labs(y = "weekly flu admissions", x = NULL, title = paste("Forecast date", last_date, "(black = latest truth)"))
+```
+
+## Parameters
+
+```{r params}
+params$grid %>%
+  mutate(params = purrr::map_chr(params, \(p) paste(names(p), lapply(p, format) |> unlist(), sep = "=", collapse = ", "))) %>%
+  knitr::kable()
+```

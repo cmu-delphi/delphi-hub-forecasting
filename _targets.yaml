@@ -96,3 +96,9 @@ sleepcycle_eda:
   script: pipelines/sleepcycle_eda.R
   store: sleepcycle_eda
   reporter_make: timestamp
+flu_hosp_starter:
+  # Starter project for plugging in a new forecaster; see starter/README.md.
+  script: starter/pipeline.R
+  store: flu_hosp_starter
+  use_crew: yes
+  reporter_make: timestamp
