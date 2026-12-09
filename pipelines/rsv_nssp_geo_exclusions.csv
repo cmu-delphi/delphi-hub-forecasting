@@ -11,6 +11,40 @@ forecast_date,forecaster,geo_value,ahead,weight
 2024-10-01, climate_base, all,, 2
 2024-10-01, climate_geo_agged, all,, 0
 ##################
+# Dec 9
+##################
+2026-12-09, all, mp,, 0
+2026-12-09, windowed_seasonal, all,, 1
+2026-12-09, nssp_exogenous, all,, 1
+2026-12-09, revision_aware, all,, 1
+2026-12-09, climate_linear, all,, 0.001
+2026-12-09, linear_no_population_scale, all,, 3
+2026-12-09, climate_base, all,, 2
+2026-12-09, climate_geo_agged, all,, 0
+2026-12-09, revision_aware, ct,, 2
+2026-12-09, revision_aware, hi,, 2
+2026-12-09, revision_aware, ok,, 2
+2026-12-09, climate_linear, al,0, 1.5
+2026-12-09, climate_linear, ar,0, 1.5
+2026-12-09, climate_linear, la,0, 1.5
+2026-12-09, climate_linear, ms,0, 1.5
+2026-12-09, climate_linear, wy,0, 1.5
+2026-12-09, climate_linear, al,1, 1.5
+2026-12-09, climate_linear, ar,1, 1.5
+2026-12-09, climate_linear, la,1, 1.5
+2026-12-09, climate_linear, ms,1, 1.5
+2026-12-09, climate_linear, wy,1, 1.5
+2026-12-09, climate_linear, al,2, 1.5
+2026-12-09, climate_linear, ar,2, 1.5
+2026-12-09, climate_linear, la,2, 1.5
+2026-12-09, climate_linear, ms,2, 1.5
+2026-12-09, climate_linear, wy,2, 1.5
+2026-12-09, climate_linear, al,3, 1.5
+2026-12-09, climate_linear, ar,3, 1.5
+2026-12-09, climate_linear, la,3, 1.5
+2026-12-09, climate_linear, ms,3, 1.5
+2026-12-09, climate_linear, wy,3, 1.5
+##################
 # Dec 2
 ##################
 2026-12-02, all, mp,, 0
