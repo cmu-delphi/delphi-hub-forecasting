@@ -237,7 +237,19 @@ build_prod_ensemble_targets <- function(
       tar_target(name = forecasts_and_ensembles, command = forecast_filtered)
     ))
   }
-  tar_map(
+  # Raw inpatient bed counts with every version, for the health check's
+  # first-release comparison (bed_reporting_drops in R/prod_health.R).
+  inpatient_beds_target <- tar_target(
+    name = nhsn_inpatient_beds,
+    command = get_cast_api_all_geos(
+      source = "nhsn",
+      signal = "inpatient_beds_ew",
+      report_time_query = glue::glue("<={Sys.Date()}")
+    ) %>%
+      transmute(geo_value = if_else(geo_value == "usa", "us", geo_value), time_value, version, value),
+    cue = tar_cue("always")
+  )
+  c(list(nhsn_inpatient_beds = inpatient_beds_target), tar_map(
     values = values,
     names = "forecast_date_chr",
     forecast_filtered_target,
@@ -344,6 +356,15 @@ build_prod_ensemble_targets <- function(
           )
         })
       }
+    ),
+    tar_target(
+      name = health_bed_reporting,
+      command = bed_reporting_drops(
+        nhsn_inpatient_beds,
+        admissions = mutate(as_tibble(nhsn_archive_data$DT), geo_value = if_else(geo_value == "usa", "us", geo_value)),
+        as_of = as.Date(forecast_date_int),
+        geos = unique(health_coverage$nhsn$submission$geo_value)
+      )
     ),
     tar_target(
       name = forecasts_and_ensembles,
@@ -469,7 +490,7 @@ build_prod_ensemble_targets <- function(
         }
       }
     )
-  )
+  ))
 }
 
 # Combines per-forecaster forecast_nhsn and forecast_nssp tar_map outputs into

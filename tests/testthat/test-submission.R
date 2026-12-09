@@ -64,8 +64,8 @@ test_that("validate_submission_or_abort cuts long check messages", {
 
 test_that("validate_submission_or_abort summarizes the rows a custom check flagged", {
   flagged <- tibble::tibble(
-    location = c("US", "US", "06"), target = "wk inc flu prop ed visits", horizon = c(3L, 3L, 3L),
-    output_type_id = c("0.99", "0.9", "0.99"), value = c(1.26, 0.35, 0.28)
+    location = c("US", "US", "US", "06"), target = "wk inc flu prop ed visits", horizon = c(3L, 3L, 2L, 3L),
+    output_type_id = c("0.99", "0.9", "0.5", "0.99"), value = c(1.26, 0.35, 0.3, 0.28)
   )
   checks <- as_collection(
     valid_config = structure(list(message = "Config valid."), class = c("check_success", "hub_check")),
@@ -76,8 +76,9 @@ test_that("validate_submission_or_abort summarizes the rows a custom check flagg
   )
   local_mocked_bindings(validate_submission = function(...) checks, .package = "hubValidations")
   err <- expect_error(validate_submission_or_abort("hub", "model/file.csv"))
-  expect_match(conditionMessage(err), "location US, wk inc flu prop ed visits, horizon 3: 2 value(s), max 1.26, from quantile 0.9 up", fixed = TRUE)
-  expect_match(conditionMessage(err), "location CA, wk inc flu prop ed visits, horizon 3: 1 value(s), max 0.28, from quantile 0.99 up", fixed = TRUE)
+  expect_match(conditionMessage(err), "max_prop_ed_visits in 2 location(s): US, CA. Values too high.", fixed = TRUE)
+  expect_match(conditionMessage(err), "US, wk inc flu prop ed visits: 3 value(s) at horizon(s) 2, 3, max 1.26, from quantile 0.5 up", fixed = TRUE)
+  expect_match(conditionMessage(err), "CA, wk inc flu prop ed visits: 1 value(s) at horizon(s) 3, max 0.28, from quantile 0.99 up", fixed = TRUE)
 })
 
 test_that("validate_submission_or_abort skips the submission window check only on delayed prod runs", {

@@ -25,15 +25,30 @@ the nhsn and nssp signals. The logic lives in `R/prod_health.R`.
   - An AR component missing for a few locations.
   AR components dropped at negative horizons by `drop_negative_aheads` are a
   design choice, not a gap, and are not listed.
+- **NHSN first-release reporting**: the `health_bed_reporting` target compares
+  each submitted location's inpatient beds (`inpatient_beds_ew`) in the latest
+  NHSN first release with the median first release of the 8 weeks before.
+  Beds weight each reporting hospital by size, which matters more than the
+  share of hospitals reporting, since hospital sizes follow a power law.
+  A ratio below 0.6 fails the run: the admissions in that first release are
+  missing large hospitals, and the forecasts train on a false dip.
+  From 2025 to 2026, about 95% of first releases under 0.7 were revised up by
+  more than 20%, and a 0.6 cutoff fired in about 37% of rounds.
+  Each flagged location lists its ratio, its first-release admissions, and
+  admissions divided by the ratio, as a starting value for a manual row in
+  `pipelines/<disease>_data_substitutions.csv`.
 - **Pipeline errors and warnings**: read from the targets metadata
   (`tar_meta(fields = c(warnings, error))`) after `tar_make()` finishes, for
-  this round's targets and for shared data targets. Forecasters that decline to
+  this round's targets and for shared data targets.
+  Targets that are no longer in the pipeline's manifest are left out, because
+  the metadata keeps their old errors until `tar_prune()`. Forecasters that decline to
   forecast (for example `revision_aware` when the h−1 week isn't reported) warn,
   and those warnings land here. Warnings printed during `tar_make()` are not
   otherwise seen, since the run is unattended.
 - **Hub validation**: the `validate_result` and `validate_climate_result`
   targets error when the submission fails a hub check.
   Their error lists each failing check.
+  A check that attaches its failing rows names the flagged locations first, then gives one line per location.
   They use `error = "continue"`, so the rest of the pipeline and the reports still build.
 
 ## Status and alerts
@@ -42,7 +57,8 @@ the nhsn and nssp signals. The logic lives in `R/prod_health.R`.
 - **attention**: some components were substituted or a few (location, horizon)
   pairs are missing. Shown in the notebook only.
 - **fail**: some signal and horizon is missing for more than a quarter of its
-  locations.
+  locations, or a location's first-release inpatient beds are under 0.6 of
+  its recent median.
 - **error**: a pipeline target errored, or `health_coverage` wasn't built.
 
 `scripts/run_prod_if_fresh.R` runs both pipelines, renders both health
@@ -51,8 +67,8 @@ explaining a failure is online. On `fail`, `error`, a failed publish step, or
 stale data at the 14:00 cutoff, it posts one Slack alert, exits nonzero, and
 leaves the day unfinished so the next half-hourly firing retries. The same
 message is sent at most once a day.
-The alert includes the full message of each errored target, up to the 2048
-characters that targets keeps.
+The alert gives one line per errored target, cut to 400 characters.
+The full messages are in the health notebook.
 If the netlify deploy succeeded despite the failure, the site is live and the
 day goes to a person instead: the run writes
 `cache/prod_forecast_handed_off_<date>`, and later firings do not run or post.

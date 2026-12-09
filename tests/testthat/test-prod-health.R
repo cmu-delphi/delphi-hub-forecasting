@@ -60,3 +60,57 @@ test_that("notify_slack returns FALSE without a token or channel", {
   withr::local_envvar(SLACK_BOT_TOKEN = "", SLACK_CHANNEL = "C0TEST")
   expect_false(notify_slack("hi", thread_file = withr::local_tempfile()))
 })
+
+test_that("bed_reporting_drops compares the latest first release with recent first releases", {
+  weeks <- as.Date("2026-10-03") + 7 * 0:9
+  # Each week is first released 4 days later and revised up a week after that.
+  first <- tidyr::expand_grid(geo_value = c("id", "ut", "pr"), time_value = weeks) %>%
+    mutate(version = time_value + 4, value = 1000)
+  revised <- first %>% mutate(version = version + 7, value = 1200)
+  beds <- bind_rows(first, revised) %>%
+    mutate(value = if_else(geo_value == "ut" & time_value == max(weeks) & version == max(weeks) + 4, 400, value))
+  admissions <- bind_rows(
+    first %>% mutate(value = 20),
+    revised %>% mutate(value = 50)
+  )
+  drops <- bed_reporting_drops(beds, admissions, as_of = max(weeks) + 4, geos = c("id", "ut"))
+  expect_equal(drops$geo_value, c("ut", "id"))
+  expect_equal(drops$reference, c(1000, 1000))
+  expect_equal(drops$ratio, c(0.4, 1))
+  expect_equal(drops$admissions, c(20, 20))
+  expect_equal(drops$beds_scaled_admissions, c(50, 20))
+  expect_equal(drops$low, c(TRUE, FALSE))
+  # Versions after as_of are ignored, so the week before is the latest one.
+  earlier <- bed_reporting_drops(beds, admissions, as_of = max(weeks) - 3, geos = "ut")
+  expect_equal(earlier$time_value, max(weeks) - 7)
+  expect_false(earlier$low)
+})
+
+test_that("prod_health_status fails on under-reported first releases", {
+  submission <- tibble(geo_value = c("id", "ut"), ahead = 0L, submitted = TRUE, signal = "nhsn")
+  components <- tibble(forecaster = "a", geo_value = c("id", "ut"), ahead = 0L, share = 1, present = TRUE, signal = "nhsn")
+  coverage <- list(nhsn = list(components = components, submission = submission))
+  bed_reporting <- tibble(
+    geo_value = c("ut", "id"), time_value = as.Date("2026-12-05"), ratio = c(0.49, 0.99),
+    admissions = c(30, 40), beds_scaled_admissions = c(30 / 0.49, 40 / 0.99), low = c(TRUE, FALSE)
+  )
+  expect_equal(prod_health_status(coverage)$status, "ok")
+  status <- prod_health_status(coverage, bed_reporting)
+  expect_equal(status$status, "fail")
+  expect_match(status$reasons, "week of 2026-12-05", fixed = TRUE)
+  expect_match(status$reasons, "UT 49% (admissions 30, beds-scaled 61)", fixed = TRUE)
+  expect_no_match(status$reasons, "ID", fixed = TRUE)
+})
+
+test_that("pipeline_messages drops targets that are no longer in the pipeline", {
+  meta <- tibble(
+    name = c("score_plot", "health_coverage_2026.12.09", "fit_abc123", "fit_old_2026.12.02"),
+    parent = c(NA, NA, "fit", NA),
+    warnings = NA_character_,
+    error = c("object 'scores_nhsn' not found", "boom", "branch failed", "old round"),
+    time = Sys.time()
+  )
+  local_mocked_bindings(tar_meta = function(...) meta, .package = "targets")
+  messages <- pipeline_messages("store", as.Date("2026-12-09"), c("health_coverage_2026.12.09", "fit", "fit_old_2026.12.02"))
+  expect_setequal(messages$target, c("health_coverage_2026.12.09", "fit_abc123"))
+})

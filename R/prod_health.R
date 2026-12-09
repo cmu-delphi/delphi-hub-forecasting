@@ -54,21 +54,83 @@ prod_ensemble_coverage <- function(forecasts, clim_lin, submitted, weights, spec
   list(components = component_cov, submission = submission_cov)
 }
 
-#' Summarize coverage into a status.
+#' NHSN inpatient beds in the latest first release, against recent weeks.
+#'
+#' Reported inpatient beds are a size-weighted count of the hospitals that
+#' reported, so a drop means large hospitals are missing from the first release.
+#' Each location's latest week is compared with the median first release of the
+#' `window` weeks before it. The same week's first-release admissions, and
+#' admissions divided by the ratio, help with a manual data substitution.
+#' @param beds,admissions raw NHSN rows: `geo_value`, `time_value`, `version`,
+#'   `value`; `beds` holds `inpatient_beds_ew`, `admissions` the disease's
+#'   confirmed admissions.
+#' @param as_of the forecast date; later versions are ignored.
+#' @param geos the locations to check.
+#' @param window number of earlier weeks in the reference median.
+#' @param min_ratio a ratio below this marks the location `low`.
+#' @return one row per location with a first release in the latest week:
+#'   `geo_value`, `time_value`, `first_release`, `reference`, `ratio`,
+#'   `admissions`, `beds_scaled_admissions`, `low`.
+bed_reporting_drops <- function(beds, admissions, as_of, geos, window = 8L, min_ratio = 0.6) {
+  first_releases <- function(releases) {
+    releases %>%
+      filter(version <= as_of, geo_value %in% geos, !is.na(value)) %>%
+      group_by(geo_value, time_value) %>%
+      slice_min(version, n = 1, with_ties = FALSE) %>%
+      ungroup()
+  }
+  beds_first <- first_releases(beds)
+  latest_week <- max(beds_first$time_value)
+  reference <- beds_first %>%
+    filter(time_value < latest_week, time_value >= latest_week - 7L * window) %>%
+    group_by(geo_value) %>%
+    summarize(reference = median(value), .groups = "drop")
+  latest_admissions <- first_releases(admissions) %>%
+    filter(time_value == latest_week) %>%
+    select(geo_value, admissions = value)
+  beds_first %>%
+    filter(time_value == latest_week) %>%
+    select(geo_value, time_value, first_release = value) %>%
+    inner_join(reference, by = "geo_value") %>%
+    left_join(latest_admissions, by = "geo_value") %>%
+    mutate(
+      ratio = first_release / reference,
+      beds_scaled_admissions = admissions / ratio,
+      low = ratio < min_ratio
+    ) %>%
+    arrange(ratio)
+}
+
+#' Summarize coverage and bed reporting into a status.
 #'
 #' "fail" when any (signal, horizon) is missing from more than `fail_share` of
-#' its expected geos; "attention" when anything is missing or substituted;
-#' otherwise "ok".
+#' its expected geos, or when any location's first-release beds are `low`;
+#' "attention" when anything is missing or substituted; otherwise "ok".
 #' @param coverage a list of [prod_ensemble_coverage] results, one per signal.
-prod_health_status <- function(coverage, fail_share = 0.25) {
+#' @param bed_reporting a [bed_reporting_drops] result, or NULL.
+prod_health_status <- function(coverage, bed_reporting = NULL, fail_share = 0.25) {
   submission <- bind_rows(purrr::map(coverage, "submission"))
   components <- bind_rows(purrr::map(coverage, "components"))
   by_horizon <- submission %>%
     group_by(signal, ahead) %>%
     summarize(expected = n(), missing = sum(!submitted), .groups = "drop")
   failing <- by_horizon %>% filter(missing > fail_share * expected)
+  low_beds <- if (is.null(bed_reporting)) tibble() else filter(bed_reporting, low)
   reasons <- c(
     sprintf("%s h%+d: %d of %d locations not submitted", failing$signal, failing$ahead, failing$missing, failing$expected),
+    if (nrow(low_beds) > 0) {
+      sprintf(
+        "NHSN first release under-reported (week of %s; inpatient beds vs recent median): %s",
+        low_beds$time_value[[1]],
+        paste(
+          sprintf(
+            "%s %.0f%% (admissions %.0f, beds-scaled %.0f)",
+            toupper(low_beds$geo_value), 100 * low_beds$ratio, low_beds$admissions, low_beds$beds_scaled_admissions
+          ),
+          collapse = ", "
+        )
+      )
+    },
     if (any(!components$present)) {
       sprintf("%d (component, location, horizon) forecasts missing; their weight went to other components", sum(!components$present))
     },
@@ -76,7 +138,7 @@ prod_health_status <- function(coverage, fail_share = 0.25) {
       sprintf("%d (location, horizon) pairs not submitted", sum(!submission$submitted))
     }
   )
-  status <- if (nrow(failing) > 0) "fail" else if (length(reasons) > 0) "attention" else "ok"
+  status <- if (nrow(failing) > 0 || nrow(low_beds) > 0) "fail" else if (length(reasons) > 0) "attention" else "ok"
   list(status = status, reasons = reasons, by_horizon = by_horizon)
 }
 
@@ -84,13 +146,17 @@ prod_health_status <- function(coverage, fail_share = 0.25) {
 #'
 #' Keeps targets whose name carries the date and targets with no date in their
 #' name (shared data targets). The metadata holds each target's latest build, so
-#' a shared target's warning can predate this run; `time` says when.
+#' a shared target's warning can predate this run; `time` says when. The
+#' metadata also keeps targets removed from the pipeline until `tar_prune()`;
+#' only targets in `current_targets` (and their dynamic branches) are kept.
 #' @param store a targets store path.
 #' @param forecast_date the round's forecast date.
-pipeline_messages <- function(store, forecast_date) {
+#' @param current_targets names in the pipeline's manifest.
+pipeline_messages <- function(store, forecast_date, current_targets) {
   date_tag <- gsub("-", ".", format(as.Date(forecast_date)))
-  meta <- targets::tar_meta(store = store, fields = c("name", "warnings", "error", "time"), complete_only = FALSE)
+  meta <- targets::tar_meta(store = store, fields = c("name", "parent", "warnings", "error", "time"), complete_only = FALSE)
   meta %>%
+    filter(name %in% current_targets | parent %in% current_targets) %>%
     filter(grepl(date_tag, name, fixed = TRUE) | !grepl("[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}", name)) %>%
     tidyr::pivot_longer(c(warnings, error), names_to = "kind", values_to = "message") %>%
     filter(!is.na(message), nzchar(message)) %>%
@@ -116,15 +182,21 @@ render_prod_health <- function(project, disease) {
   dated <- sub("^forecast_filtered_", "", grep("^forecast_filtered_[0-9]", names, value = TRUE))
   latest <- if (length(dated) > 0) max(dated) else gsub("-", ".", format(Sys.Date()))
   forecast_date <- as.Date(gsub("\\.", "-", latest))
-  coverage <- tryCatch(
-    targets::tar_read_raw(paste0("health_coverage_", latest), store = store),
-    error = function(e) NULL
+  read_round <- function(name) {
+    tryCatch(targets::tar_read_raw(paste0(name, "_", latest), store = store), error = function(e) NULL)
+  }
+  coverage <- read_round("health_coverage")
+  bed_reporting <- read_round("health_bed_reporting")
+  # The pipeline script reads TAR_RUN_PROJECT to choose prod or evaluation.
+  current_targets <- withr::with_envvar(
+    c(TAR_RUN_PROJECT = project),
+    targets::tar_manifest(fields = "name", script = targets::tar_config_get("script", project = project))$name
   )
-  messages <- pipeline_messages(store, forecast_date)
+  messages <- pipeline_messages(store, forecast_date, current_targets)
   health <- if (is.null(coverage)) {
     list(status = "error", reasons = "health_coverage was not built (see errors below)", by_horizon = tibble())
   } else {
-    prod_health_status(coverage)
+    prod_health_status(coverage, bed_reporting)
   }
   if (any(messages$kind == "error") && health$status != "fail") {
     health$status <- "error"
@@ -140,7 +212,7 @@ render_prod_health <- function(project, disease) {
     output_file = file,
     params = list(
       disease = disease, forecast_date = forecast_date, health = health,
-      coverage = coverage, messages = messages
+      coverage = coverage, bed_reporting = bed_reporting, messages = messages
     ),
     quiet = TRUE
   )

@@ -19,9 +19,10 @@ write_submission_file <- function(pred, forecast_reference_date, submission_dire
 #' health notebook, and the Slack alert all carry the full reason. targets keeps
 #' only the first 2048 characters of an error, so each check message is cut to
 #' `max_chars` to keep every failing check visible. Checks that attach their
-#' failing rows (the hub's custom checks) also get one line per location,
-#' target, and horizon. On a listed delayed prod run (`DELAYED_PROD_RUNS`) the
-#' submission window check is skipped.
+#' failing rows (the hub's custom checks) name the flagged locations first, so
+#' a cut message still says where, and add one line per location and target.
+#' On a listed delayed prod run (`DELAYED_PROD_RUNS`) the submission window
+#' check is skipped.
 validate_submission_or_abort <- function(hub_path, file_path, max_chars = 300,
                                          skip_submit_window_check = is_delayed_prod_run(Sys.Date())) {
   validation <- hubValidations::validate_submission(
@@ -36,33 +37,45 @@ validate_submission_or_abort <- function(hub_path, file_path, max_chars = 300,
     details <- purrr::imap(failing, function(check, name) {
       message <- check$message
       if (nchar(message) > max_chars) message <- paste0(substr(message, 1, max_chars - 3), "...")
-      rows <- if (is.null(check$error_object)) character() else summarize_failing_rows(check$error_object)
-      c(x = sprintf("%s: %s", name, message), rlang::set_names(rows, rep("*", length(rows))))
+      if (is.null(check$error_object)) {
+        return(c(x = sprintf("%s: %s", name, message)))
+      }
+      rows <- summarize_failing_rows(check$error_object)
+      locations <- unique(rows$location)
+      c(
+        x = sprintf("%s in %d location(s): %s. %s", name, length(locations), paste(locations, collapse = ", "), message),
+        rlang::set_names(rows$line, rep("*", nrow(rows)))
+      )
     })
     rlang::abort(c(sprintf("Hub validation failed for %s:", file_path), purrr::list_c(unname(details))))
   }
   validation
 }
 
-#' One line per location, target, and horizon in the rows a hub check flagged,
-#' largest value first. Locations show as state abbreviations; codes without a
-#' state FIPS match (the hub's "US") stay as they are.
+#' One line per location and target in the rows a hub check flagged, largest
+#' value first. Locations show as state abbreviations; codes without a state
+#' FIPS match (the hub's "US") stay as they are.
+#' @return a tibble with `location` and its summary `line`.
 summarize_failing_rows <- function(error_object) {
   census <- epidatasets::state_census
   error_object %>%
     mutate(location = toupper(coalesce(census$abbr[match(location, census$fips)], location))) %>%
-    group_by(location, target, horizon) %>%
+    group_by(location, target) %>%
     summarize(
       n_values = n(),
+      horizons = paste(sort(unique(horizon)), collapse = ", "),
       max_value = max(value),
       lowest_quantile = min(as.numeric(output_type_id)),
       .groups = "drop"
     ) %>%
     arrange(desc(max_value)) %>%
-    with(sprintf(
-      "location %s, %s, horizon %s: %d value(s), max %.3g, from quantile %s up",
-      location, target, horizon, n_values, max_value, lowest_quantile
-    ))
+    transmute(
+      location,
+      line = sprintf(
+        "%s, %s: %d value(s) at horizon(s) %s, max %.3g, from quantile %s up",
+        location, target, n_values, horizons, max_value, lowest_quantile
+      )
+    )
 }
 
 #' Utility to get the reference date for a given date. This is the last day of

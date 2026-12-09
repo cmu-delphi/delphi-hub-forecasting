@@ -9,6 +9,7 @@ params:
   forecast_date: ""
   health: NULL
   coverage: NULL
+  bed_reporting: NULL
   messages: NULL
 ---
 
@@ -49,6 +50,26 @@ if (nrow(submission) > 0) {
     datatable(rownames = FALSE, options = list(pageLength = 20, dom = "t"))
 } else {
   cat("No coverage table: the health_coverage target was not built.")
+}
+```
+
+## NHSN first-release reporting
+
+Inpatient beds in each location's latest NHSN first release, against the median
+first release of the 8 weeks before. Beds weight each reporting hospital by
+size, so a low ratio means large hospitals are missing from the first release.
+A ratio below 0.6 fails the run.
+`admissions` is that week's first-release admissions, and
+`beds_scaled_admissions` divides it by the ratio, as a rough starting value for
+a row in `pipelines/<disease>_data_substitutions.csv`.
+
+```{r}
+if (!is.null(params$bed_reporting) && nrow(params$bed_reporting) > 0) {
+  params$bed_reporting %>%
+    mutate(ratio = round(ratio, 2), reference = round(reference), beds_scaled_admissions = round(beds_scaled_admissions)) %>%
+    datatable(rownames = FALSE, options = list(pageLength = 10))
+} else {
+  cat("No bed reporting table: the health_bed_reporting target was not built.")
 }
 ```
 

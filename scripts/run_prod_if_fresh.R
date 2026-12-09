@@ -227,8 +227,10 @@ for (p in pipelines) {
   )
   log_msg(sprintf("%s health: %s. %s", p$disease, health$status, paste(health$reasons, collapse = "; ")))
   if (health$status %in% c("fail", "error")) {
+    # One line per errored target; the full messages are in the health report.
     error_block <- if (NROW(health$errors) > 0) {
-      sprintf("\n```\n%s\n```", paste(sprintf("%s: %s", health$errors$target, health$errors$message), collapse = "\n"))
+      lines <- stringr::str_trunc(stringr::str_squish(sprintf("%s: %s", health$errors$target, health$errors$message)), 400)
+      sprintf("\n```\n%s\n```", paste(lines, collapse = "\n"))
     } else {
       ""
     }
