@@ -76,3 +76,4 @@ _local/*
 
 # Local agent notes
 .claude/CLAUDE.md
+starter/output/
