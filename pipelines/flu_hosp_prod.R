@@ -409,11 +409,16 @@ forecast_targets <- tar_map(
         params
       }
       run_forecaster(
-        snapshot = nssp_input, forecaster = forecaster, aheads = aheads * ahead_multiplier,
-        params = params_effective, id = id,
+        snapshot = nssp_input,
+        forecaster = forecaster,
+        aheads = aheads * ahead_multiplier,
+        params = params_effective,
+        id = id,
         target_date_shift = target_date_shift,
-        join_extra_data = join_extra_data, extra_data = full_data_modified,
-        filter_sources = filter_sources, excluded_geos = excluded_geos,
+        join_extra_data = join_extra_data,
+        extra_data = full_data_modified,
+        filter_sources = filter_sources,
+        excluded_geos = excluded_geos,
         sort_quantiles = sort_quantiles,
         max_latency_weeks = g_max_primary_latency_weeks,
         # nssp is the target here; snapshot rows are stamped source = "nssp".
@@ -449,17 +454,23 @@ forecast_targets <- tar_map(
         make_forecast_archive_snapshot(
           nhsn_prod_archive,
           forecast_date = forecast_date_int,
-          generation_date = forecast_generation_date_int
+          generation_date = forecast_generation_date_int,
+          substitutions = !!g_substitutions_arg
         )
       } else {
         full_data
       }
       run_forecaster(
-        snapshot = snapshot, forecaster = forecaster, aheads = aheads * ahead_multiplier,
-        params = params, id = id,
+        snapshot = snapshot,
+        forecaster = forecaster,
+        aheads = aheads * ahead_multiplier,
+        params = params,
+        id = id,
         target_date_shift = target_date_shift,
-        join_extra_data = join_extra_data, extra_data = nssp_exogenous_data,
-        filter_sources = filter_sources, excluded_geos = excluded_geos,
+        join_extra_data = join_extra_data,
+        extra_data = nssp_exogenous_data,
+        filter_sources = filter_sources,
+        excluded_geos = excluded_geos,
         sort_quantiles = sort_quantiles,
         max_latency_weeks = g_max_primary_latency_weeks
       )
@@ -570,7 +581,10 @@ joined_targets <- list2(
     ensemble_targets[["forecasts_and_ensembles"]],
     command = filter_shared_geo_dates(
       purrr::map(list(!!!.x), "nssp") %>% dplyr::bind_rows(),
-      external_forecasts_full %>% filter(target == "wk inc flu prop ed visits") %>% select(-target) %>% mutate(value = value * 100),
+      external_forecasts_full %>%
+        filter(target == "wk inc flu prop ed visits") %>%
+        select(-target) %>%
+        mutate(value = value * 100),
       min_locations = 50,
       min_dates = 14
     )
@@ -618,7 +632,8 @@ calibration_targets <- list(
         distinct(.data$state_code, .keep_all = TRUE) %>%
         transmute(location = .data$state_code, from = as.Date("2000-01-01"), scale = .data$population / 1e5)
       calibrate_hub_forecasts(
-        historical_fc, truth,
+        historical_fc,
+        truth,
         settle_days = 14L,
         burn_in_seasons = character(0),
         transform = "sqrt",
@@ -647,8 +662,13 @@ calibration_targets <- list(
           output_type_id = as.character(.data$level)
         ) %>%
         select(
-          "reference_date", "target", "horizon", "target_end_date",
-          "location", "output_type", "output_type_id",
+          "reference_date",
+          "target",
+          "horizon",
+          "target_end_date",
+          "location",
+          "output_type",
+          "output_type_id",
           value = "value_cal"
         ) %>%
         write_submission_file(
@@ -683,7 +703,9 @@ calibration_targets <- list(
 )
 
 # Calibration consumes ensemble_mix.
-if (!g_run_ensembles) calibration_targets <- list()
+if (!g_run_ensembles) {
+  calibration_targets <- list()
+}
 
 if (g_evaluation_mode) {
   score_notebook <- build_backtest_score_targets()
@@ -702,7 +724,8 @@ if (g_evaluation_mode) {
               target == "wk inc flu hosp"
             ) %>%
             distinct(forecast_date) %>%
-            nrow() == 0
+            nrow() ==
+            0
         ) {
           return()
         }
@@ -744,11 +767,16 @@ if (g_evaluation_mode) {
         if (!dir.exists(here::here("rendered_reports"))) {
           dir.create(here::here("rendered_reports"))
         }
-        if (external_forecasts_full %>%
-          filter(
-            forecast_date >= round_date(Sys.Date() - 3, "week", 6) - 4 * 7,
-            target == "wk inc flu prop ed visits"
-          ) %>% distinct(forecast_date) %>% nrow() == 0) {
+        if (
+          external_forecasts_full %>%
+            filter(
+              forecast_date >= round_date(Sys.Date() - 3, "week", 6) - 4 * 7,
+              target == "wk inc flu prop ed visits"
+            ) %>%
+            distinct(forecast_date) %>%
+            nrow() ==
+            0
+        ) {
           return()
         }
         rmarkdown::render(
@@ -760,7 +788,9 @@ if (g_evaluation_mode) {
           params = list(
             disease = "flu",
             target = "nssp",
-            external_forecasts = external_forecasts_full %>% filter(target == "wk inc flu prop ed visits") %>% select(-target),
+            external_forecasts = external_forecasts_full %>%
+              filter(target == "wk inc flu prop ed visits") %>%
+              select(-target),
             archive = nssp_archive_data,
             scores = external_scores_nssp_full,
             averaging_method = "individual"
@@ -775,7 +805,9 @@ if (g_evaluation_mode) {
           params = list(
             disease = "flu",
             target = "nssp",
-            external_forecasts = external_forecasts_full %>% filter(target == "wk inc flu prop ed visits") %>% select(-target),
+            external_forecasts = external_forecasts_full %>%
+              filter(target == "wk inc flu prop ed visits") %>%
+              select(-target),
             archive = nssp_archive_data,
             scores = external_scores_nssp_full,
             averaging_method = "common"

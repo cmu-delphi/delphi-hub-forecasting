@@ -322,7 +322,8 @@ forecast_targets <- tar_map(
         make_forecast_archive_snapshot(
           nhsn_revision_archive,
           forecast_date = forecast_date_int,
-          generation_date = forecast_generation_date_int
+          generation_date = forecast_generation_date_int,
+          substitutions = !!g_substitutions_arg
         )
       } else {
         full_data

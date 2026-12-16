@@ -77,3 +77,75 @@ test_that("forecast_date after generation_date is rejected", {
     "never precede"
   )
 })
+
+# fmt: skip
+archive_substitutions_csv <- function() {
+  path <- withr::local_tempfile(fileext = ".csv", .local_envir = parent.frame())
+  readr::write_csv(
+    tribble(
+      ~geo_value, ~forecast_date, ~time_value, ~value,
+      "ca", "2024-11-23", "2024-11-20", 30,
+      "ca", "2024-11-23", "2024-11-13", 20,
+      "tx", "2024-11-30", "2024-11-20", 60
+    ),
+    path
+  )
+  path
+}
+
+# fmt: skip
+revised_test_archive <- function() {
+  snapshot_test_archive(tibble(geo_value = "ca", time_value = "2024-11-13", version = "2024-11-22", value = 2.5))
+}
+
+test_that("archive substitutions replace values at the latest retained version only", {
+  out <- make_forecast_archive_snapshot(
+    revised_test_archive(),
+    forecast_date = as.Date("2024-11-20"),
+    generation_date = as.Date("2024-11-23"),
+    substitutions = archive_substitutions_csv()
+  )
+  latest <- out %>% epix_as_of(as.Date("2024-11-22")) %>% arrange(geo_value, time_value)
+  expect_equal(latest %>% filter(geo_value == "ca") %>% pull(value), c(1, 20, 30))
+  # tx's substitution is for another generation date
+  expect_equal(latest %>% filter(geo_value == "tx") %>% pull(value), c(4, 5, 6))
+  # earlier vintages (the training history) stay as reported
+  earlier <- out %>% epix_as_of(as.Date("2024-11-15"))
+  expect_equal(earlier %>% filter(geo_value == "ca") %>% pull(value), c(1, 2))
+  # no phantom version and no duplicated keys
+  expect_equal(max(out$DT$version), as.Date("2024-11-22"))
+  expect_equal(anyDuplicated(out$DT, by = key_colnames(out)), 0L)
+  expect_equal(out$versions_end, as.Date("2024-11-23"))
+  expect_equal(archive_forecast_date(out), as.Date("2024-11-20"))
+})
+
+test_that("archive substitutions keep other keys and touch every source at the key", {
+  archive <- revised_test_archive()$DT %>%
+    as_tibble() %>%
+    mutate(source = "nhsn") %>%
+    as_epi_archive(other_keys = "source", versions_end = as.Date("2024-12-01"))
+  out <- make_forecast_archive_snapshot(
+    archive,
+    forecast_date = as.Date("2024-11-20"),
+    generation_date = as.Date("2024-11-23"),
+    substitutions = archive_substitutions_csv()
+  )
+  expect_equal(out$other_keys, "source")
+  latest <- out %>% epix_as_of(as.Date("2024-11-22"))
+  expect_equal(latest %>% filter(geo_value == "ca", time_value == as.Date("2024-11-20")) %>% pull(value), 30)
+})
+
+test_that("archive snapshot without matching substitutions is unchanged", {
+  plain <- make_forecast_archive_snapshot(
+    revised_test_archive(),
+    forecast_date = as.Date("2024-11-13"),
+    generation_date = as.Date("2024-11-16")
+  )
+  substituted <- make_forecast_archive_snapshot(
+    revised_test_archive(),
+    forecast_date = as.Date("2024-11-13"),
+    generation_date = as.Date("2024-11-16"),
+    substitutions = archive_substitutions_csv()
+  )
+  expect_identical(substituted, plain)
+})

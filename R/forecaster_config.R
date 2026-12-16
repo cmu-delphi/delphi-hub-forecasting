@@ -158,9 +158,12 @@ make_forecaster_grid <- function(tib, family) {
   return(out)
 }
 
-data_substitutions <- function(dataset, substitutions_path, forecast_generation_date) {
-  # Get the substitutions from the table, matched by forecast generation date
-  substitutions <- readr::read_csv(
+#' Read the manual data substitutions for one forecast generation date.
+#'
+#' @return a tibble of `geo_value`, `time_value` (shifted to the Wednesday of
+#'   its week), and `new_value`.
+read_data_substitutions <- function(substitutions_path, forecast_generation_date) {
+  readr::read_csv(
     substitutions_path,
     comment = "#",
     show_col_types = FALSE,
@@ -177,6 +180,10 @@ data_substitutions <- function(dataset, substitutions_path, forecast_generation_
     mutate(
       time_value = floor_date(time_value, "week", week_start = 7) + 3
     )
+}
+
+data_substitutions <- function(dataset, substitutions_path, forecast_generation_date) {
+  substitutions <- read_data_substitutions(substitutions_path, forecast_generation_date)
   # Replace the most recent values in the appropriate keys with the substitutions
   new_values <- dataset %>%
     inner_join(substitutions, by = join_by(geo_value, time_value)) %>%
@@ -186,4 +193,39 @@ data_substitutions <- function(dataset, substitutions_path, forecast_generation_
   dataset %>%
     anti_join(new_values, by = c("geo_value", "time_value")) %>%
     bind_rows(new_values)
+}
+
+#' Apply the manual data substitutions to the latest version of an archive.
+#'
+#' The archive analog of [data_substitutions]: the substituted values replace
+#' the as-of values at the latest version present in the archive, so the live
+#' vintage a revision-aware forecaster predicts from carries them, while every
+#' earlier vintage (the training history) stays as reported. The latest version
+#' with rows is used rather than `versions_end`, so that no new version appears
+#' that only the substituted geos have rows for.
+#'
+#' @param archive an `epi_archive` with a `value` column.
+#' @inheritParams read_data_substitutions
+#' @return an `epi_archive` with the same `versions_end` and `other_keys`.
+archive_data_substitutions <- function(archive, substitutions_path, forecast_generation_date) {
+  substitutions <- read_data_substitutions(substitutions_path, forecast_generation_date)
+  if (nrow(substitutions) == 0) {
+    return(archive)
+  }
+  latest_version <- max(archive$DT$version)
+  new_rows <- archive %>%
+    epix_as_of(latest_version) %>%
+    as_tibble() %>%
+    inner_join(substitutions, by = join_by(geo_value, time_value)) %>%
+    mutate(value = coalesce(new_value, value), version = latest_version) %>%
+    select(-new_value)
+  archive$DT %>%
+    as_tibble() %>%
+    anti_join(new_rows, by = key_colnames(archive)) %>%
+    bind_rows(new_rows) %>%
+    as_epi_archive(
+      other_keys = archive$other_keys,
+      versions_end = archive$versions_end,
+      compactify = FALSE
+    )
 }

@@ -216,10 +216,12 @@ make_forecast_snapshot <- function(
 #'   forecasters date their targets from it, as epi_df snapshots do via `as_of`.
 #' @param generation_date date the forecast is actually generated; the latest
 #'   version retained.
+#' @param substitutions optional path of manual data corrections, applied to the
+#'   latest retained version via [archive_data_substitutions].
 #' @return an `epi_archive` with `versions_end <= generation_date`.
 #'
 #' @importFrom epiprocess epix_truncate_versions_after
-make_forecast_archive_snapshot <- function(archive, forecast_date, generation_date) {
+make_forecast_archive_snapshot <- function(archive, forecast_date, generation_date, substitutions = NULL) {
   forecast_date <- as.Date(forecast_date)
   generation_date <- as.Date(generation_date)
   if (forecast_date > generation_date) {
@@ -228,6 +230,9 @@ make_forecast_archive_snapshot <- function(archive, forecast_date, generation_da
     )
   }
   out <- epix_truncate_versions_after(archive, min(generation_date, archive$versions_end))
+  if (!is.null(substitutions)) {
+    out <- archive_data_substitutions(out, substitutions, generation_date)
+  }
   attr(out, "forecast_date") <- min(forecast_date, out$versions_end)
   out
 }
