@@ -105,7 +105,8 @@ slide_forecaster <- function(
 #'   slice the finalized data (versions_end) but drop rows with
 #'   `time_value >= generation_date`; `substitutions`, `cache_key`, and `before`
 #'   don't apply (finalized data needs no real-time corrections and isn't cached).
-#' @param substitutions    optional path/df of manual data corrections applied
+#' @param substitutions    optional named vector of manual data correction csv
+#'   paths, named by the column each replaces (e.g. `c(value = path)`), applied
 #'   via `data_substitutions()`. Only under the "asof" policy: substitutions
 #'   correct real-time reporting artifacts, so finalized ("cheating") data
 #'   ignores them.
@@ -216,8 +217,9 @@ make_forecast_snapshot <- function(
 #'   forecasters date their targets from it, as epi_df snapshots do via `as_of`.
 #' @param generation_date date the forecast is actually generated; the latest
 #'   version retained.
-#' @param substitutions optional path of manual data corrections, applied to the
-#'   latest retained version via [archive_data_substitutions].
+#' @param substitutions optional named vector of manual data correction csv
+#'   paths, named by the column each replaces, applied to the latest retained
+#'   version via [archive_data_substitutions].
 #' @return an `epi_archive` with `versions_end <= generation_date`.
 #'
 #' @importFrom epiprocess epix_truncate_versions_after

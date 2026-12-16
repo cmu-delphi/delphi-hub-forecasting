@@ -163,9 +163,11 @@ g_forecaster_params_grid <- list(
   bind_rows() %>%
   select(-family)
 g_substitutions_arg <- rlang::sym("rsv_data_substitutions")
+g_nssp_substitutions_arg <- rlang::sym("rsv_nssp_data_substitutions")
 if (g_evaluation_mode) {
   g_forecaster_params_grid <- filter_evaluation_forecasters(g_forecaster_params_grid)
   g_substitutions_arg <- evaluation_substitutions_arg("rsv_data_substitutions")
+  g_nssp_substitutions_arg <- evaluation_substitutions_arg("rsv_nssp_data_substitutions")
 }
 
 
@@ -195,6 +197,10 @@ parameters_and_date_targets <- rlang::list2(
   tar_file(
     name = rsv_data_substitutions,
     command = "pipelines/rsv_data_substitutions.csv"
+  ),
+  tar_file(
+    name = rsv_nssp_data_substitutions,
+    command = "pipelines/rsv_nssp_data_substitutions.csv"
   ),
   tar_target(
     name = nhsn_archive_data,
@@ -281,7 +287,7 @@ forecast_targets <- tar_map(
         forecast_date = forecast_date_int,
         generation_date = forecast_generation_date_int,
         as_of_policy = as_of_policy,
-        substitutions = !!g_substitutions_arg
+        substitutions = c(value = !!g_substitutions_arg)
       )
     }
   ),
@@ -292,7 +298,8 @@ forecast_targets <- tar_map(
         nssp_target_archive,
         forecast_date = forecast_date_int,
         generation_date = forecast_generation_date_int,
-        as_of_policy = as_of_policy
+        as_of_policy = as_of_policy,
+        substitutions = c(value = !!g_nssp_substitutions_arg)
       )
     }
   ),
@@ -304,7 +311,8 @@ forecast_targets <- tar_map(
         nssp_archive_data,
         forecast_date = forecast_date_int,
         generation_date = forecast_generation_date_int,
-        as_of_policy = as_of_policy
+        as_of_policy = as_of_policy,
+        substitutions = c(nssp = !!g_nssp_substitutions_arg)
       )
     }
   ),
@@ -323,7 +331,7 @@ forecast_targets <- tar_map(
           nhsn_revision_archive,
           forecast_date = forecast_date_int,
           generation_date = forecast_generation_date_int,
-          substitutions = !!g_substitutions_arg
+          substitutions = c(value = !!g_substitutions_arg)
         )
       } else {
         full_data
@@ -366,7 +374,8 @@ forecast_targets <- tar_map(
         make_forecast_archive_snapshot(
           nssp_target_archive,
           forecast_date = forecast_date_int,
-          generation_date = forecast_generation_date_int
+          generation_date = forecast_generation_date_int,
+          substitutions = c(value = !!g_nssp_substitutions_arg)
         )
       } else {
         nssp_forecast_data

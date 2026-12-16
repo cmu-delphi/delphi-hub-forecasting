@@ -103,7 +103,7 @@ test_that("archive substitutions replace values at the latest retained version o
     revised_test_archive(),
     forecast_date = as.Date("2024-11-20"),
     generation_date = as.Date("2024-11-23"),
-    substitutions = archive_substitutions_csv()
+    substitutions = c(value = archive_substitutions_csv())
   )
   latest <- out %>% epix_as_of(as.Date("2024-11-22")) %>% arrange(geo_value, time_value)
   expect_equal(latest %>% filter(geo_value == "ca") %>% pull(value), c(1, 20, 30))
@@ -128,7 +128,7 @@ test_that("archive substitutions keep other keys and touch every source at the k
     archive,
     forecast_date = as.Date("2024-11-20"),
     generation_date = as.Date("2024-11-23"),
-    substitutions = archive_substitutions_csv()
+    substitutions = c(value = archive_substitutions_csv())
   )
   expect_equal(out$other_keys, "source")
   latest <- out %>% epix_as_of(as.Date("2024-11-22"))
@@ -145,7 +145,77 @@ test_that("archive snapshot without matching substitutions is unchanged", {
     revised_test_archive(),
     forecast_date = as.Date("2024-11-13"),
     generation_date = as.Date("2024-11-16"),
-    substitutions = archive_substitutions_csv()
+    substitutions = c(value = archive_substitutions_csv())
   )
   expect_identical(substituted, plain)
+})
+
+test_that("nssp substitutions dated by Saturday land on the Wednesday-shifted week", {
+  path <- withr::local_tempfile(fileext = ".csv")
+  readr::write_csv(
+    tibble(geo_value = "ca", forecast_date = "2024-11-23", time_value = "2024-11-23", value = 2.31),
+    path
+  )
+  archive <- revised_test_archive()$DT %>%
+    as_tibble() %>%
+    mutate(source = "nssp") %>%
+    as_epi_archive(other_keys = "source", versions_end = as.Date("2024-12-01"))
+  snapshot <- make_forecast_snapshot(
+    archive,
+    forecast_date = as.Date("2024-11-20"),
+    generation_date = as.Date("2024-11-23"),
+    substitutions = c(value = path)
+  )
+  archive_snapshot <- make_forecast_archive_snapshot(
+    archive,
+    forecast_date = as.Date("2024-11-20"),
+    generation_date = as.Date("2024-11-23"),
+    substitutions = c(value = path)
+  )
+  ca_week <- \(df) df %>% filter(geo_value == "ca", time_value == as.Date("2024-11-20")) %>% pull(value)
+  expect_equal(ca_week(snapshot), 2.31)
+  expect_equal(ca_week(archive_snapshot %>% epix_as_of(as.Date("2024-11-22"))), 2.31)
+})
+
+test_that("substitutions apply per named column, nhsn to value and nssp to nssp", {
+  nssp_path <- withr::local_tempfile(fileext = ".csv")
+  readr::write_csv(
+    tibble(geo_value = "tx", forecast_date = "2024-11-23", time_value = "2024-11-23", value = 2.31),
+    nssp_path
+  )
+  merged <- revised_test_archive()$DT %>%
+    as_tibble() %>%
+    mutate(nssp = value / 10) %>%
+    as_epi_archive(versions_end = as.Date("2024-12-01"))
+  substitutions <- c(value = archive_substitutions_csv(), nssp = nssp_path)
+  archive_out <- make_forecast_archive_snapshot(
+    merged,
+    forecast_date = as.Date("2024-11-20"),
+    generation_date = as.Date("2024-11-23"),
+    substitutions = substitutions
+  ) %>%
+    epix_as_of(as.Date("2024-11-22"))
+  snapshot_out <- make_forecast_snapshot(
+    merged,
+    forecast_date = as.Date("2024-11-20"),
+    generation_date = as.Date("2024-11-23"),
+    substitutions = substitutions
+  )
+  for (out in list(archive_out, snapshot_out)) {
+    week <- out %>% filter(time_value == as.Date("2024-11-20")) %>% arrange(geo_value)
+    expect_equal(week$value, c(30, 6))
+    expect_equal(week$nssp, c(0.3, 2.31))
+  }
+})
+
+test_that("unnamed substitutions abort rather than silently do nothing", {
+  expect_error(
+    make_forecast_archive_snapshot(
+      revised_test_archive(),
+      forecast_date = as.Date("2024-11-20"),
+      generation_date = as.Date("2024-11-23"),
+      substitutions = archive_substitutions_csv()
+    ),
+    "must be named"
+  )
 })

@@ -160,39 +160,53 @@ make_forecaster_grid <- function(tib, family) {
 
 #' Read the manual data substitutions for one forecast generation date.
 #'
-#' @return a tibble of `geo_value`, `time_value` (shifted to the Wednesday of
-#'   its week), and `new_value`.
-read_data_substitutions <- function(substitutions_path, forecast_generation_date) {
-  readr::read_csv(
-    substitutions_path,
-    comment = "#",
-    show_col_types = FALSE,
-    col_types = readr::cols(
-      geo_value = readr::col_character(),
-      forecast_date = readr::col_date(),
-      time_value = readr::col_date(),
-      value = readr::col_double()
-    )
-  ) %>%
-    filter(forecast_date == forecast_generation_date) %>%
-    select(-forecast_date) %>%
-    rename(new_value = value) %>%
-    mutate(
-      time_value = floor_date(time_value, "week", week_start = 7) + 3
-    )
+#' @param substitutions named vector of csv paths; each name is the column whose
+#'   values that file replaces, e.g. `c(value = nhsn_csv, nssp = nssp_csv)`.
+#' @return a list of tibbles named like `substitutions`, each of `geo_value`,
+#'   `time_value` (shifted to the Wednesday of its week), and `new_value`.
+read_data_substitutions <- function(substitutions, forecast_generation_date) {
+  if (is.null(names(substitutions)) || any(names(substitutions) == "")) {
+    cli::cli_abort("substitutions must be named by the column they replace, e.g. {.code c(value = path)}.")
+  }
+  purrr::map(substitutions, \(path) {
+    readr::read_csv(
+      path,
+      comment = "#",
+      show_col_types = FALSE,
+      col_types = readr::cols(
+        geo_value = readr::col_character(),
+        forecast_date = readr::col_date(),
+        time_value = readr::col_date(),
+        value = readr::col_double()
+      )
+    ) %>%
+      filter(forecast_date == forecast_generation_date) %>%
+      select(-forecast_date) %>%
+      rename(new_value = value) %>%
+      mutate(
+        time_value = floor_date(time_value, "week", week_start = 7) + 3
+      )
+  })
 }
 
-data_substitutions <- function(dataset, substitutions_path, forecast_generation_date) {
-  substitutions <- read_data_substitutions(substitutions_path, forecast_generation_date)
-  # Replace the most recent values in the appropriate keys with the substitutions
-  new_values <- dataset %>%
-    inner_join(substitutions, by = join_by(geo_value, time_value)) %>%
-    mutate(value = ifelse(!is.na(new_value), new_value, value)) %>%
-    select(-new_value)
-  # Remove keys from dataset that have been substituted
-  dataset %>%
-    anti_join(new_values, by = c("geo_value", "time_value")) %>%
-    bind_rows(new_values)
+#' Apply the manual data substitutions to an as-of snapshot.
+#'
+#' @param dataset an as-of snapshot (`epi_df` or tibble).
+#' @inheritParams read_data_substitutions
+data_substitutions <- function(dataset, substitutions, forecast_generation_date) {
+  tables <- read_data_substitutions(substitutions, forecast_generation_date)
+  for (col in names(tables)) {
+    # Replace the most recent values in the appropriate keys with the substitutions
+    new_values <- dataset %>%
+      inner_join(tables[[col]], by = join_by(geo_value, time_value)) %>%
+      mutate(!!col := coalesce(new_value, .data[[col]])) %>%
+      select(-new_value)
+    # Remove keys from dataset that have been substituted
+    dataset <- dataset %>%
+      anti_join(new_values, by = c("geo_value", "time_value")) %>%
+      bind_rows(new_values)
+  }
+  dataset
 }
 
 #' Apply the manual data substitutions to the latest version of an archive.
@@ -204,28 +218,31 @@ data_substitutions <- function(dataset, substitutions_path, forecast_generation_
 #' with rows is used rather than `versions_end`, so that no new version appears
 #' that only the substituted geos have rows for.
 #'
-#' @param archive an `epi_archive` with a `value` column.
+#' @param archive an `epi_archive` with the columns named in `substitutions`.
 #' @inheritParams read_data_substitutions
 #' @return an `epi_archive` with the same `versions_end` and `other_keys`.
-archive_data_substitutions <- function(archive, substitutions_path, forecast_generation_date) {
-  substitutions <- read_data_substitutions(substitutions_path, forecast_generation_date)
-  if (nrow(substitutions) == 0) {
-    return(archive)
+archive_data_substitutions <- function(archive, substitutions, forecast_generation_date) {
+  tables <- read_data_substitutions(substitutions, forecast_generation_date)
+  for (col in names(tables)) {
+    if (nrow(tables[[col]]) == 0) {
+      next
+    }
+    latest_version <- max(archive$DT$version)
+    new_rows <- archive %>%
+      epix_as_of(latest_version) %>%
+      as_tibble() %>%
+      inner_join(tables[[col]], by = join_by(geo_value, time_value)) %>%
+      mutate(!!col := coalesce(new_value, .data[[col]]), version = latest_version) %>%
+      select(-new_value)
+    archive <- archive$DT %>%
+      as_tibble() %>%
+      anti_join(new_rows, by = key_colnames(archive)) %>%
+      bind_rows(new_rows) %>%
+      as_epi_archive(
+        other_keys = archive$other_keys,
+        versions_end = archive$versions_end,
+        compactify = FALSE
+      )
   }
-  latest_version <- max(archive$DT$version)
-  new_rows <- archive %>%
-    epix_as_of(latest_version) %>%
-    as_tibble() %>%
-    inner_join(substitutions, by = join_by(geo_value, time_value)) %>%
-    mutate(value = coalesce(new_value, value), version = latest_version) %>%
-    select(-new_value)
-  archive$DT %>%
-    as_tibble() %>%
-    anti_join(new_rows, by = key_colnames(archive)) %>%
-    bind_rows(new_rows) %>%
-    as_epi_archive(
-      other_keys = archive$other_keys,
-      versions_end = archive$versions_end,
-      compactify = FALSE
-    )
+  archive
 }
