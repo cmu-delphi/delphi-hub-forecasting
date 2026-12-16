@@ -176,7 +176,7 @@ g_forecaster_params_grid <- list(
     forecaster = "scaled_pop_seasonal_revision",
     outcome = "value",
     trainer = "g_quantreg",
-    lags = list(c(0, 7)),
+    lags = list(c(0, 7, 14, 21)),
     pop_scaling = TRUE,
     sort_quantiles = TRUE,
     scale_method = "none",
